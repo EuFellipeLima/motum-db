@@ -1,0 +1,17 @@
+{
+	"manufacturers": [
+		{
+			"id": "volkswagen",
+			"name": "Volkswagen",
+			"models": [
+				{
+					"id": "vw_gol",
+					"name": "Gol",
+					"generations": [
+						"vw_gol_g4"
+					]
+				}
+			]
+		}
+	]
+}

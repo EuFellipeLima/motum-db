@@ -1,0 +1,32 @@
+{
+  "id": "vw_ea111_10_bwn",
+  "family_id": "vw_ea111",
+  "layout": "inline_4",
+  "displacement_cc": 999,
+  "bore_mm": 67.1,
+  "stroke_mm": 70.6,
+  "valves_per_cylinder": 2,
+  "valvetrain": "sohc",
+  "camshaft_drive": "timing_belt",
+  "compression_ratio": 10.8,
+  "fuel_system": "multipoint_injection",
+  "aspiration": "naturally_aspirated",
+  "tappets": "hydraulic",
+  "tunes": [
+    {
+      "fuel_type": "flex",
+      "power_kw_ethanol": 52.22,
+      "power_rpm_ethanol": 5750,
+      "torque_nm_ethanol": 95.12,
+      "torque_rpm_ethanol": 4250,
+      "power_kw_gasoline": 50.01,
+      "power_rpm_gasoline": 5750,
+      "torque_nm_gasoline": 92.18,
+      "torque_rpm_gasoline": 4250
+    }
+  ],
+  "sources": {
+    "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-2006",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=13548"
+  }
+}

@@ -1,0 +1,14 @@
+{
+	"manufacturers": [
+		{
+			"id": "volkswagen",
+			"name": "Volkswagen",
+			"platform_families": [
+				{
+					"id": "vw_ab9",
+					"name": "AB9",
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,11 @@
+{
+	"manufacturers": [
+		{
+			"id": "volkswagen",
+			"name": "Volkswagen",
+			"engine_families": [
+				"vw_ea111"
+			]
+		}
+	]
+}
