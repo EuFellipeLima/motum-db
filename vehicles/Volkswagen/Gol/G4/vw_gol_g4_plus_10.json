@@ -25,7 +25,7 @@
     "fuel_tank_l": 51
 	},
 	"chassis": {
-		"steering_assist": "no",
+		"steering_assist": "none",
 		"turning_circle_m": 10.4,
 		"suspension_front": "susp_indep_macpherson",
 		"suspension_rear": "susp_torsion_beam",
@@ -40,16 +40,22 @@
     "consumption_urban_ethanol_kml": 7.4,
     "consumption_road_ethanol_kml": 9.6,
     "consumption_urban_gasoline_kml": 10.8,
-    "consumption_road_gasoline_kml": 14.1
+    "consumption_road_gasoline_kml": 14.1,
+    "consumption_urban_diesel_kml": null,
+    "consumption_road_diesel_kml": null
   	},
+
   	"autonomy": {
     "urban_ethanol_km": 377, 
     "urban_gasoline_km": 551, 
     "road_ethanol_km": 490, 
-    "road_gasoline_km": 719 
+    "road_gasoline_km": 719,
+    "urban_diesel_km": null,
+    "road_diesel_km": null
+
   },
   	"sources": {
     	"Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-2006",
-    	"CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=15345",
+    	"CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=15345"
   	}
 }

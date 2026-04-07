@@ -1,17 +1,22 @@
 {
-	"id": "vw_gol_g4",
-	"brand_id": "volkswagen",
-	"model": "Gol",
-	"generation": "G4",
-	"production_years": [2006, 2014],
-	"platform_id": "vw_ab9",
-	"body_styles": ["hatchback_3d", "hatchback_5d"],
-	"variants": [
-		"vw_gol_g4_plus_10",
-		"vw_gol_g4_city_10"
-	],
-	"sources": {
-		"Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-2006",
-		"AutoEsporte": "https://autoesporte.globo.com/carros/usados-e-seminovos/noticia/2023/04/gol-g4-tire-suas-principais-duvidas-antes-de-comprar-esse-usado.ghtml"
-	}
+  "id": "vw_gol_g4",
+  "brand_id": "volkswagen",
+  "model": "Gol",
+  "sort_index": 4.0,
+  "display_name": "G4",
+  "production_years": [2006, 2014],
+  "platform_id": "vw_ab9",
+  "body_styles": ["hatchback_3d", "hatchback_5d"],
+  "lineage": {
+    "predecessor_id": "vw_gol_g3",
+    "successor_id": "vw_gol_g5"
+  },
+  "variants": [
+    "vw_gol_g4_plus_10",
+    "vw_gol_g4_city_10"
+  ],
+  "sources": {
+    "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-2006",
+    "AutoEsporte": "https://autoesporte.globo.com/carros/usados-e-seminovos/noticia/2023/04/gol-g4-tire-suas-principais-duvidas-antes-de-comprar-esse-usado.ghtml"
+  }
 }

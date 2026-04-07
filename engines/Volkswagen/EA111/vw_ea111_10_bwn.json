@@ -1,7 +1,9 @@
 {
   "id": "vw_ea111_10_bwn",
   "family_id": "vw_ea111",
-  "layout": "inline_4",
+  "layout_geometry": "inline",
+  "cylinders": 4,
+  "rotors": null,
   "displacement_cc": 999,
   "bore_mm": 67.1,
   "stroke_mm": 70.6,
@@ -22,7 +24,11 @@
       "power_kw_gasoline": 50.01,
       "power_rpm_gasoline": 5750,
       "torque_nm_gasoline": 92.18,
-      "torque_rpm_gasoline": 4250
+      "torque_rpm_gasoline": 4250,
+      "power_kw_diesel": null,
+      "power_rpm_diesel": null,
+      "torque_nm_diesel": null,
+      "torque_rpm_diesel": null
     }
   ],
   "sources": {
