@@ -8,6 +8,7 @@
 					"id": "vw_gol",
 					"name": "Gol",
 					"generations": [
+						"vw_gol_g3",
 						"vw_gol_g4"
 					]
 				}

@@ -1,0 +1,22 @@
+{
+  "id": "vw_gol_g3",
+  "brand_id": "volkswagen",
+  "model": "Gol",
+  "sort_index": 3.0,
+  "display_name": "G3",
+  "production_years": [1999, 2005],
+  "platform_id": "vw_ab9",
+  "body_styles": ["hatchback_3d", "hatchback_5d"],
+  "lineage": {
+    "predecessor_id": "vw_gol_g2",
+    "successor_id": "vw_gol_g4"
+  },
+  "variants": [
+    "vw_gol_g3_plus_10_16v"
+  ],
+  "sources": {
+    "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-16v-2004",
+    "AutoEsporte": "https://autoesporte.globo.com/carros/usados-e-seminovos/noticia/2023/04/volkswagen-gol-g3-tire-suas-principais-duvidas-antes-de-comprar-esse-usado.ghtml",
+    "Wikipedia": "https://pt.wikipedia.org/wiki/Volkswagen_Gol"
+  }
+}
