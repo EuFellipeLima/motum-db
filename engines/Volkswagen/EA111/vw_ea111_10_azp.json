@@ -1,0 +1,38 @@
+{
+  "id": "vw_ea111_10_azp",
+  "family_id": "vw_ea111",
+  "layout_geometry": "inline",
+  "cylinders": 4,
+  "rotors": null,
+  "displacement_cc": 999,
+  "bore_mm": 67.1,
+  "stroke_mm": 70.6,
+  "valves_per_cylinder": 4,
+  "valvetrain": "dohc",
+  "camshaft_drive": "timing_belt",
+  "compression_ratio": 11.5,
+  "fuel_system": "multipoint_injection",
+  "aspiration": "naturally_aspirated",
+  "tappets": "hydraulic",
+  "tunes": [
+    {
+      "fuel_type": "gasoline",
+      "power_kw_ethanol": null,
+      "power_rpm_ethanol": null,
+      "torque_nm_ethanol": null,
+      "torque_rpm_ethanol": null,
+      "power_kw_gasoline": 55.90,
+      "power_rpm_gasoline": 6000,
+      "torque_nm_gasoline": 95.12,
+      "torque_rpm_gasoline": 4500,
+      "power_kw_diesel": null,
+      "power_rpm_diesel": null,
+      "torque_nm_diesel": null,
+      "torque_rpm_diesel": null
+    }
+  ],
+  "sources": {
+    "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-16v-2004",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=13552"
+  }
+}
