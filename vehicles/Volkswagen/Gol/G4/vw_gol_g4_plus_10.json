@@ -3,7 +3,7 @@
 	"base_id": "vw_gol_g4",
 	"trim_name": "Plus",
 	"year": 2006,
-	"engine_id": "vw_ea111_10_bwn",
+	"engine_id": "vw_ea111_10_bnw",
 	"transmission": {
 		"type": "manual",
 		"traction": "fwd",
