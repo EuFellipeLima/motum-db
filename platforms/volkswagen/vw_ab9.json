@@ -1,10 +1,14 @@
 {
   "id": "vw_ab9",
-  "manufacturer_id": "volkswagen",
+  "brand_id": "volkswagen",
   "name": "AB9",
   "description": "platform_vw_ab9_desc",
-  "introduced_year": 1994,
-  "discontinued_year": 2014,
+  "aliases": [],
+  "parent_platform_id": null,
+  "sub_platforms": [],
+  "production_years": [1994, 2014],
+  "architecture": null,
+  "drivetrain_layouts": null,
   "sources": {
     "CAR.BLOG.BR": "https://www.car.blog.br/2011/02/fim-do-volkswagen-gol-g4-em-2014-marca.html"
   }

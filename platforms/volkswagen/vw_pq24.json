@@ -1,10 +1,14 @@
 {
   "id": "vw_pq24",
-  "manufacturer_id": "volkswagen",
+  "brand_id": "volkswagen",
   "name": "PQ24",
   "description": "platform_vw_pq24_desc",
-  "introduced_year": 1999,
-  "discontinued_year": null,
+  "aliases": [],
+  "parent_platform_id": null,
+  "sub_platforms": [],
+  "production_years": [1999, null],
+  "architecture": null,
+  "drivetrain_layouts": null,
   "sources": {
     "Wikipedia": "https://en.wikipedia.org/wiki/Volkswagen_Group_A0_platform",
     "UOL": "https://www.uol.com.br/carros/colunas/autos-segredos/2023/07/06/volkswagen-saveiro-2024-tera-versao-exclusive.htm",
