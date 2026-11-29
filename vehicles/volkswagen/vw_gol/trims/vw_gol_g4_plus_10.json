@@ -1,61 +1,103 @@
 {
-	"id": "vw_gol_g4_plus_10",
-	"base_id": "vw_gol_g4",
-	"trim_name": "Plus",
-	"year": 2006,
-	"engine_id": "vw_ea111_10_bnw",
-	"transmission": {
-		"type": "manual",
-		"traction": "fwd",
-		"gearboxCode": "013",
-		"gears": 5
-	},
-	"engine_layout": {
-		"alignment": "longitudinal",
-		"position": "front"
-	},
-	"dimensions": {
+  "id": "vw_gol_g4_plus_10",
+  "base_id": "vw_gol_g4",
+  "trim_name": "Plus",
+  "start_year": 2006,
+  "end_year": 2006,
+  "market": null,
+  "body_style": "hatchback",
+  "doors": null,
+  "seats": null,
+  "powertrain_type": "ice",
+  "engine_id": "vw_ea111_10_bnw",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
+  "transmission": {
+    "type": "manual",
+    "traction": "fwd",
+    "gearbox_name": null,
+    "gearbox_code": "013",
+    "gears": 5
+  },
+  "engine_layout": {
+    "alignment": "longitudinal",
+    "position": "front"
+  },
+  "dimensions": {
     "length_mm": 3931,
     "width_mm": 1651,
+    "width_with_mirrors_mm": null,
     "height_mm": 1414,
     "wheelbase_mm": 2468,
+    "track_front_mm": null,
+    "track_rear_mm": null,
+    "ground_clearance_mm": null,
+    "drag_coefficient_cd": null,
     "weight_kg": 961,
+    "dry_weight_kg": null,
     "payload_kg": 440,
+    "towing_capacity_kg": null,
     "boot_capacity_l": 285,
-    "fuel_tank_l": 51
-	},
-	"chassis": {
-		"steering_assist": "none",
-		"turning_circle_m": 10.4,
-		"suspension_front": "susp_indep_macpherson",
-		"suspension_rear": "susp_torsion_beam",
-		"brakes_front": "brake_vent_disc",
-		"brakes_rear": "brake_drum",
-		"tires_front": "175/70 R13",
-		"tires_rear": "175/70 R13"
-	},
-	"performance": {
-    "top_speed_kmh": 168,
-    "acceleration_0_100_s": 12.6,
-    "consumption_urban_ethanol_kml": 7.4,
-    "consumption_road_ethanol_kml": 9.6,
-    "consumption_urban_gasoline_kml": 10.8,
-    "consumption_road_gasoline_kml": 14.1,
-    "consumption_urban_diesel_kml": null,
-    "consumption_road_diesel_kml": null
-  	},
-
-  	"autonomy": {
-    "urban_ethanol_km": 377, 
-    "urban_gasoline_km": 551, 
-    "road_ethanol_km": 490, 
-    "road_gasoline_km": 719,
-    "urban_diesel_km": null,
-    "road_diesel_km": null
-
+    "boot_capacity_max_l": null,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 51,
+    "adblue_tank_l": null
   },
-  	"sources": {
-    	"Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-2006",
-    	"CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=15345"
-  	}
+  "offroad": null,
+  "chassis": {
+    "steering_assist": "none",
+    "rear_wheel_steering": null,
+    "turning_circle_m": 10.4,
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+    "springs_front": null,
+    "springs_rear": null,
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,
+    "brakes_rear": "brake_drum",
+    "brakes_rear_mm": null,
+    "abs": null,
+    "tires_front": "175/70 R13",
+    "tires_rear": "175/70 R13",
+    "rim_width_front_in": null,
+    "rim_width_rear_in": null,
+    "optional": null
+  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 168,
+      "acceleration_0_100_s": 12.6
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": null,
+      "standard": null,
+      "urban_kml": 7.4,
+      "road_kml": 9.6,
+      "combined_kml": null,
+      "urban_range_km": 377,
+      "road_range_km": 490,
+      "combined_range_km": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "standard": null,
+      "urban_kml": 10.8,
+      "road_kml": 14.1,
+      "combined_kml": null,
+      "urban_range_km": 551,
+      "road_range_km": 719,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": null,
+  "sources": {
+    "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-2006",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=15345"
+  }
 }

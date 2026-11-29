@@ -2,13 +2,22 @@
   "id": "vw_gol_g5_10",
   "base_id": "vw_gol_g5",
   "trim_name": "1.0",
-  "year": 2012,
+  "start_year": 2012,
+  "end_year": 2012,
+  "market": null,
+  "body_style": "hatchback",
+  "doors": 5,
+  "seats": null,
+  "powertrain_type": "ice",
   "engine_id": "vw_ea111_10_ccn",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
   "transmission": {
     "type": "manual",
     "traction": "fwd",
-    "gearboxName": "MQ200",
-    "gearboxCode": "02T",
+    "gearbox_name": "MQ200",
+    "gearbox_code": "02T",
     "gears": 5
   },
   "engine_layout": {
@@ -18,41 +27,75 @@
   "dimensions": {
     "length_mm": 3899,
     "width_mm": 1656,
+    "width_with_mirrors_mm": null,
     "height_mm": 1451,
     "wheelbase_mm": 2465,
+    "track_front_mm": null,
+    "track_rear_mm": null,
+    "ground_clearance_mm": null,
+    "drag_coefficient_cd": null,
     "weight_kg": 934,
+    "dry_weight_kg": null,
     "payload_kg": 440,
+    "towing_capacity_kg": null,
     "boot_capacity_l": 285,
-    "fuel_tank_l": 55
+    "boot_capacity_max_l": null,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 55,
+    "adblue_tank_l": null
   },
+  "offroad": null,
   "chassis": {
     "steering_assist": "none",
+    "rear_wheel_steering": null,
     "turning_circle_m": 10.4,
     "suspension_front": "susp_indep_macpherson",
     "suspension_rear": "susp_torsion_beam",
+    "springs_front": null,
+    "springs_rear": null,
     "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,
     "brakes_rear": "brake_drum",
+    "brakes_rear_mm": null,
+    "abs": null,
     "tires_front": "175/70 R14",
-    "tires_rear": "175/70 R14"
+    "tires_rear": "175/70 R14",
+    "rim_width_front_in": null,
+    "rim_width_rear_in": null,
+    "optional": null
   },
-  "performance": {
-    "top_speed_kmh": 169,
-    "acceleration_0_100_s": 12.9,
-    "consumption_urban_ethanol_kml": 7.4,
-    "consumption_road_ethanol_kml": 9.5,
-    "consumption_urban_gasoline_kml": 10.8,
-    "consumption_road_gasoline_kml": 14.1,
-    "consumption_urban_diesel_kml": null,
-    "consumption_road_diesel_kml": null
-  },
-  "autonomy": {
-    "urban_ethanol_km": 407,
-    "urban_gasoline_km": 594,
-    "road_ethanol_km": 523,
-    "road_gasoline_km": 776,
-    "urban_diesel_km": null,
-    "road_diesel_km": null
-  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 169,
+      "acceleration_0_100_s": 12.9
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": null,
+      "standard": null,
+      "urban_kml": 7.4,
+      "road_kml": 9.5,
+      "combined_kml": null,
+      "urban_range_km": 407,
+      "road_range_km": 523,
+      "combined_range_km": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "standard": null,
+      "urban_kml": 10.8,
+      "road_kml": 14.1,
+      "combined_kml": null,
+      "urban_range_km": 594,
+      "road_range_km": 776,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": null,
   "sources": {
     "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-1-0-2012",
     "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=8151",

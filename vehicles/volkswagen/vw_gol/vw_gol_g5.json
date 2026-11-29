@@ -6,10 +6,12 @@
   "display_name": "G5",
   "production_years": [2008, 2012],
   "platform_id": "vw_pq24",
-  "body_styles": ["hatchback_5d"],
+  "body_styles": ["hatchback"],
   "lineage": {
     "predecessor_id": "vw_gol_g4",
-    "successor_id": "vw_gol_g6"
+    "successor_id": "vw_gol_g6",
+    "sibling_group_id": null,
+    "based_on_id": null
   },
   "variants": [
     "vw_gol_g5_10"

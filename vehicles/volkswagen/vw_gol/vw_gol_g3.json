@@ -6,10 +6,12 @@
   "display_name": "G3",
   "production_years": [1999, 2005],
   "platform_id": "vw_ab9",
-  "body_styles": ["hatchback_3d", "hatchback_5d"],
+  "body_styles": ["hatchback"],
   "lineage": {
     "predecessor_id": "vw_gol_g2",
-    "successor_id": "vw_gol_g4"
+    "successor_id": "vw_gol_g4",
+    "sibling_group_id": null,
+    "based_on_id": null
   },
   "variants": [
     "vw_gol_g3_plus_10_16v"
