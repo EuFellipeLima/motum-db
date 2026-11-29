@@ -1,13 +1,13 @@
 {
-  "id": "vw_gol_g5_10",
+  "id": "vw_gol_g5_10_5d_2012",
   "base_id": "vw_gol_g5",
   "trim_name": "1.0",
   "start_year": 2012,
   "end_year": 2012,
-  "market": null,
+  "market": "BR",
   "body_style": "hatchback",
   "doors": 5,
-  "seats": null,
+  "seats": 5,
   "powertrain_type": "ice",
   "engine_id": "vw_ea111_10_ccn",
   "system_output": null,
@@ -30,10 +30,10 @@
     "width_with_mirrors_mm": null,
     "height_mm": 1451,
     "wheelbase_mm": 2465,
-    "track_front_mm": null,
-    "track_rear_mm": null,
+    "track_front_mm": 1424,
+    "track_rear_mm": 1410,
     "ground_clearance_mm": null,
-    "drag_coefficient_cd": null,
+    "drag_coefficient_cd": 0.34,
     "weight_kg": 934,
     "dry_weight_kg": null,
     "payload_kg": 440,
@@ -51,18 +51,21 @@
     "turning_circle_m": 10.4,
     "suspension_front": "susp_indep_macpherson",
     "suspension_rear": "susp_torsion_beam",
-    "springs_front": null,
-    "springs_rear": null,
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
     "brakes_front": "brake_vent_disc",
     "brakes_front_mm": null,
     "brakes_rear": "brake_drum",
     "brakes_rear_mm": null,
-    "abs": null,
+    "abs": false,
     "tires_front": "175/70 R14",
     "tires_rear": "175/70 R14",
     "rim_width_front_in": null,
     "rim_width_rear_in": null,
-    "optional": null
+    "optional": {
+      "steering_assist": "hydraulic",
+      "abs": true
+    }
   },
   "performance": [
     {
@@ -74,8 +77,8 @@
   "economy": [
     {
       "fuel": "ethanol",
-      "fuel_spec": null,
-      "standard": null,
+      "fuel_spec": "e100",
+      "standard": "inmetro",
       "urban_kml": 7.4,
       "road_kml": 9.5,
       "combined_kml": null,
@@ -85,8 +88,8 @@
     },
     {
       "fuel": "gasoline",
-      "fuel_spec": null,
-      "standard": null,
+      "fuel_spec": "e22",
+      "standard": "inmetro",
       "urban_kml": 10.8,
       "road_kml": 14.1,
       "combined_kml": null,
@@ -99,6 +102,7 @@
   "sources": {
     "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-1-0-2012",
     "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=8151",
-    "Mercado Livre (02T)": "https://www.mercadolivre.com.br/caixa-de-cambio-manual-volkswagen-gol-g5-10-8v-2008-a-2012/up/MLBU5505340091"
+    "MercadoLivre (02T)": "https://www.mercadolivre.com.br/caixa-de-cambio-manual-volkswagen-gol-g5-10-8v-2008-a-2012/up/MLBU5505340091",
+    "INMETRO (PBEV 2012)": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2012/@@download/file"
   }
 }
