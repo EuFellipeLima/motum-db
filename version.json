@@ -1,18 +1,17 @@
 {
-  "version_code": 2026112401,
-  "date": "2026-11-24",
-  "download_url": "https://github.com/EuFellipeLima/motum-db/releases/download/v2026112401/motum_db.zip",
+  "schema_version": 2,
+  "version_code": 2026112901,
+  "date": "2026-11-29",
+  "download_url": "https://github.com/EuFellipeLima/motum-db/releases/download/v2026112901/motum_db.zip",
   "update_summary": {
-    "new_vehicles_count": 2,
-    "new_engines_count": 2,
-    "new_platforms_count": 1,
+    "new_vehicles_count": 0,
+    "new_engines_count": 0,
+    "new_platforms_count": 0,
     "bug_fixes": true,
     "highlights": [
-      "VW Gol G3 City 1.0 16V (2004)",
-      "VW Gol G5 1.0 (2012)",
-      "VW EA111 AZP & CCN Engines",
-      "VW PQ24 Platform",
-      "Gol G4 & EA111 BNW Fixes"
+      "Migrated database to Schema v2",
+      "Added factory mechanical options and INMETRO PBEV 2012 data",
+      "Enriched VW Gol G3, G4, and G5 technical specs"
     ]
   }
 }
