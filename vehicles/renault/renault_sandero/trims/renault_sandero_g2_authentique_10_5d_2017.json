@@ -1,0 +1,111 @@
+{
+  "id": "renault_sandero_g2_authentique_10_5d_2017",
+  "base_id": "renault_sandero_g2",
+  "trim_name": "Authentique 1.0",
+  "start_year": 2017,
+  "end_year": 2018,
+  "market": "BR",
+  "body_style": "hatchback",
+  "doors": 5,
+  "seats": 5,
+  "powertrain_type": "ice",
+  "engine_id": "renault_b4d_10_401",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
+  "transmission": {
+    "type": "manual",
+    "traction": "fwd",
+    "gearbox_name": null,
+    "gearbox_code": "JHQ",
+    "gears": 5
+  },
+  "engine_layout": {
+    "alignment": "transverse",
+    "position": "front"
+  },
+  "dimensions": {
+    "length_mm": 4057,
+    "width_mm": 1733,
+    "width_with_mirrors_mm": 1994,
+    "height_mm": 1527,
+    "wheelbase_mm": 2589,
+    "track_front_mm": 1497,
+    "track_rear_mm": 1486,
+    "ground_clearance_mm": null,
+    "drag_coefficient_cd": 0.341,
+    "weight_kg": 1002,
+    "dry_weight_kg": null,
+    "payload_kg": 456,
+    "towing_capacity_kg": 800,
+    "boot_capacity_l": 320,
+    "boot_capacity_max_l": 1196,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 50,
+    "adblue_tank_l": null
+  },
+  "offroad": null,
+  "chassis": {
+    "steering_assist": "electro_hydraulic",
+    "rear_wheel_steering": false,
+    "turning_circle_m": 10.6,
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,
+    "brakes_rear": "brake_drum",
+    "brakes_rear_mm": null,
+    "abs": true,
+    "tires_front": "185/65 R15",
+    "tires_rear": "185/65 R15",
+    "rim_width_front_in": null,
+    "rim_width_rear_in": null,
+    "optional": null
+  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 163,
+      "acceleration_0_100_s": 13.0
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": "e100",
+      "standard": "inmetro",
+      "urban_kml": 9.5,
+      "road_kml": 9.6,
+      "combined_kml": null,
+      "urban_range_km": 475,
+      "road_range_km": 480,
+      "combined_range_km": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": "e22",
+      "standard": "inmetro",
+      "urban_kml": 14.2,
+      "road_kml": 14.1,
+      "combined_kml": null,
+      "urban_range_km": 710,
+      "road_range_km": 705,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": {
+    "standard": "proconve_l6",
+    "co2_g_km": 93,
+    "cycle": "inmetro"
+  },
+  "sources": {
+    "Manual do Proprietário (08/2017)": "Renault Sandero NU 1192-8 (99 91 072 16R), caps. 1.49, 6.3, 6.4 e 6.6",
+    "CONAMA": "Resolução nº 415/2009 (PROCONVE L6)",
+    "INMETRO (PBEV 2017)": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2017/@@download/file",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=6985",
+    "Revista O Mecânico (Parte 2)": "https://omecanico.com.br/manutencao-do-motor-b4d-ls-1-0-3-renault-kwid-parte2/",
+    "PlanetCarsZ": "https://www.planetcarsz.com/carros/2015-renault-sandero"
+  }
+}

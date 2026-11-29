@@ -1,0 +1,49 @@
+{
+  "id": "renault_b4d_10_401",
+  "family_id": "renault_b4d",
+  "engine_code": "HS 401",
+  "layout_geometry": "inline",
+  "cylinders": 3,
+  "rotors": null,
+  "displacement_cc": 999,
+  "bore_mm": 71.0,
+  "stroke_mm": 84.1,
+  "valves_per_cylinder": 4,
+  "valvetrain": "dohc",
+  "camshaft_drive": "timing_chain",
+  "tappets": "mechanical",
+  "compression_ratio": 12.0,
+  "block_material": "aluminum",
+  "head_material": "aluminum",
+  "fuel_system": "multipoint_injection",
+  "aspiration": "naturally_aspirated",
+  "output": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": null,
+      "power_kw": 60.31,
+      "power_rpm_start": 6250,
+      "power_rpm_end": null,
+      "torque_nm": 102.97,
+      "torque_rpm_start": 3500,
+      "torque_rpm_end": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "power_kw": 58.10,
+      "power_rpm_start": 6250,
+      "power_rpm_end": null,
+      "torque_nm": 100.03,
+      "torque_rpm_start": 3500,
+      "torque_rpm_end": null
+    }
+  ],
+  "sources": {
+    "Manual do Proprietário (08/2017)": "Renault Sandero NU 1192-8 (99 91 072 16R), cap. 6.3",
+    "Revista O Mecânico (Parte 1)": "https://omecanico.com.br/manutencao-do-motor-b4d-ls-1-0-3-cilindros-do-renault-kwid-parte-1/",
+    "Revista O Mecânico (Parte 2)": "https://omecanico.com.br/manutencao-do-motor-b4d-ls-1-0-3-renault-kwid-parte2/",
+    "FuriaMotor": "https://furiamotor.com/renault-b4d-1-0-sce/",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=6985"
+  }
+}

@@ -7,5 +7,12 @@
 				"vw_ea111"
 			]
 		}
+		{
+			"id": "renault",
+			"name": "Renault",
+			"engine_families": [
+				"renault_b4d"
+			]
+		}
 	]
 }

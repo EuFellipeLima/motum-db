@@ -1,0 +1,14 @@
+{
+  "id": "renault_b4d",
+  "brand_id": "renault",
+  "name": "B4D (SCe)",
+  "description": null,
+  "variants": [
+    "renault_b4d_10_401"
+  ],
+  "sources": {
+    "Revista O Mecânico (Parte 1)": "https://omecanico.com.br/manutencao-do-motor-b4d-ls-1-0-3-cilindros-do-renault-kwid-parte-1/",
+    "Revista O Mecânico (Parte 2)": "https://omecanico.com.br/manutencao-do-motor-b4d-ls-1-0-3-renault-kwid-parte2/",
+    "FuriaMotor": "https://furiamotor.com/renault-b4d-1-0-sce/"
+  }
+}

@@ -14,5 +14,15 @@
 				}
 			]
 		}
+		{
+			"id": "renault",
+			"name": "Renault",
+			"platform_families": [
+				{
+					"id": "renault_m0",
+					"name": "Dacia M0"
+				}
+			]
+		}
 	]
 }

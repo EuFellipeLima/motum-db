@@ -1,0 +1,16 @@
+{
+  "id": "renault_m0",
+  "brand_id": "renault",
+  "name": "Dacia M0",
+  "description": null,
+  "aliases": ["M0"],
+  "parent_platform_id": null,
+  "sub_platforms": [],
+  "production_years": [2012, null],
+  "architecture": "unibody",
+  "drivetrain_layouts": ["fwd"],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Renault-Nissan_B_platform#Dacia_M0_platform",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=6985"
+  }
+}

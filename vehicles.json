@@ -15,5 +15,18 @@
 				}
 			]
 		}
+		{
+			"id": "renault",
+			"name": "Renault",
+			"models": [
+				{
+					"id": "renault_sandero",
+					"name": "Sandero",
+					"generations": [
+						"renault_sandero_g2"
+					]
+				}
+			]
+		}
 	]
 }

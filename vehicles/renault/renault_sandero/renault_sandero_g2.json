@@ -1,0 +1,23 @@
+{
+  "id": "renault_sandero_g2",
+  "brand_id": "renault",
+  "model": "Sandero",
+  "sort_index": 2.0,
+  "display_name": "G2",
+  "production_years": [2014, 2022],
+  "platform_id": "renault_m0",
+  "body_styles": ["hatchback"],
+  "lineage": {
+    "predecessor_id": "renault_sandero_g1",
+    "successor_id": null,
+    "sibling_group_id": "dacia_sandero_2",
+    "based_on_id": null
+  },
+  "variants": [
+    "renault_sandero_g2_authentique_10_5d_2017"
+  ],
+  "sources": {
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=6985",
+    "Manual do Proprietário (08/2017)": "Renault Sandero NU 1192-8 (99 91 072 16R)"
+  }
+}
