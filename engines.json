@@ -1,19 +1,26 @@
 {
 	"manufacturers": [
 		{
-			"id": "volkswagen",
-			"name": "Volkswagen",
+			"id": "honda",
+			"name": "Honda",
 			"engine_families": [
-				"vw_ea111",
-				"vw_ea211"
+				"honda_r"
 			]
 		},
 		{
-			"id": "renault",
+      "id": "renault",
 			"name": "Renault",
 			"engine_families": [
-				"renault_b4d"
+        "renault_b4d"
 			]
-		}
+		},
+    {
+      "id": "volkswagen",
+      "name": "Volkswagen",
+      "engine_families": [
+        "vw_ea111",
+        "vw_ea211"
+      ]
+    }
 	]
 }

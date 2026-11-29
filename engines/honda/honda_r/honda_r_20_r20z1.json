@@ -1,0 +1,47 @@
+{
+  "id": "honda_r_20_r20z1",
+  "family_id": "honda_r",
+  "engine_code": "R20Z1",
+  "layout_geometry": "inline",
+  "cylinders": 4,
+  "rotors": null,
+  "displacement_cc": 1997,
+  "bore_mm": 81.0,
+  "stroke_mm": 96.9,
+  "valves_per_cylinder": 4,
+  "valvetrain": "sohc",
+  "camshaft_drive": "timing_chain",
+  "tappets": "mechanical",
+  "compression_ratio": 11.0,
+  "block_material": "aluminum",
+  "head_material": "aluminum",
+  "fuel_system": "multipoint_injection",
+  "aspiration": "naturally_aspirated",
+  "output": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": null,
+      "power_kw": 114.00,
+      "power_rpm_start": 6300,
+      "power_rpm_end": null,
+      "torque_nm": 191.23,
+      "torque_rpm_start": 4800,
+      "torque_rpm_end": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "power_kw": 110.33,
+      "power_rpm_start": 6300,
+      "power_rpm_end": null,
+      "torque_nm": 189.27,
+      "torque_rpm_start": 4700,
+      "torque_rpm_end": null
+    }
+  ],
+  "sources": {
+    "Folheto Oficial Honda Civic 2020": "https://www.honda.com.br/automoveis/sites/hab/files/2019-10/%5BHONDA%5DCAMPANHA%20CIVIC%202020_FOLHETO%20COMPLETO_440x310mm_R21-WhatsApp.pdf",
+    "Wikipedia": "https://en.wikipedia.org/wiki/Honda_R_engine#R20Z1",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=12497"
+  }
+}

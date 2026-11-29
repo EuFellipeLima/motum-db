@@ -1,0 +1,12 @@
+{
+  "id": "honda_r",
+  "brand_id": "honda",
+  "name": "R-Series",
+  "description": null,
+  "variants": [
+    "honda_r_20_r20z1"
+  ],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Honda_R_engine#R20Z1"
+  }
+}

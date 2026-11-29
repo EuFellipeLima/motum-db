@@ -1,0 +1,24 @@
+{
+  "id": "honda_civic_g10",
+  "brand_id": "honda",
+  "model": "Civic",
+  "sort_index": 10.0,
+  "display_name": "G10",
+  "production_years": [2015, 2021],
+  "platform_id": "honda_cca",
+  "body_styles": ["sedan", "hatchback", "coupe"],
+  "lineage": {
+    "predecessor_id": "honda_civic_g9",
+    "successor_id": "honda_civic_g11",
+    "sibling_group_id": null,
+    "based_on_id": null
+  },
+  "variants": [
+    "honda_civic_g10_sedan_exl_20_4d_2020"
+  ],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Honda_Civic#Tenth_generation_(2015)",
+    "Folheto Oficial Honda Civic 2020": "https://www.honda.com.br/automoveis/sites/hab/files/2019-10/%5BHONDA%5DCAMPANHA%20CIVIC%202020_FOLHETO%20COMPLETO_440x310mm_R21-WhatsApp.pdf",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=12497"
+  }
+}

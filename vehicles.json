@@ -14,6 +14,19 @@
 			]
 		},
 		{
+			"id": "honda",
+			"name": "Honda",
+			"models": [
+				{
+					"id": "honda_civic",
+					"name": "Civic",
+					"generations": [
+						"honda_civic_g10"
+					]
+				}
+			]
+		},
+		{
       "id": "renault",
 			"name": "Renault",
 			"models": [

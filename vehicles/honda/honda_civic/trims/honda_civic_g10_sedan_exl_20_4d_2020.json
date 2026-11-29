@@ -1,0 +1,109 @@
+{
+  "id": "honda_civic_g10_sedan_exl_20_4d_2020",
+  "base_id": "honda_civic_g10",
+  "trim_name": "EXL 2.0",
+  "start_year": 2020,
+  "end_year": 2020,
+  "market": "BR",
+  "body_style": "sedan",
+  "doors": 4,
+  "seats": 5,
+  "powertrain_type": "ice",
+  "engine_id": "honda_r_20_r20z1",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
+  "transmission": {
+    "type": "cvt",
+    "traction": "fwd",
+    "gearbox_name": null,
+    "gearbox_code": null,
+    "gears": 7
+  },
+  "engine_layout": {
+    "alignment": "transverse",
+    "position": "front"
+  },
+  "dimensions": {
+    "length_mm": 4641,
+    "width_mm": 1799,
+    "width_with_mirrors_mm": null,
+    "height_mm": 1433,
+    "wheelbase_mm": 2700,
+    "track_front_mm": 1543,
+    "track_rear_mm": 1557,
+    "ground_clearance_mm": null,
+    "drag_coefficient_cd": null,
+    "weight_kg": 1291,
+    "dry_weight_kg": null,
+    "payload_kg": 409,
+    "towing_capacity_kg": null,
+    "boot_capacity_l": 519,
+    "boot_capacity_max_l": null,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 56,
+    "adblue_tank_l": null
+  },
+  "offroad": null,
+  "chassis": {
+    "steering_assist": "electric",
+    "rear_wheel_steering": false,
+    "turning_circle_m": 11.2,
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_indep_multilink",
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,
+    "brakes_rear": "brake_solid_disc",
+    "brakes_rear_mm": null,
+    "abs": true,
+    "tires_front": "215/50 R17",
+    "tires_rear": "215/50 R17",
+    "rim_width_front_in": null,
+    "rim_width_rear_in": null,
+    "optional": null
+  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 195,
+      "acceleration_0_100_s": 10.9
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": "e100",
+      "standard": "inmetro",
+      "urban_kml": 7.2,
+      "road_kml": 8.9,
+      "combined_kml": null,
+      "urban_range_km": 403,
+      "road_range_km": 498,
+      "combined_range_km": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": "e22",
+      "standard": "inmetro",
+      "urban_kml": 10.5,
+      "road_kml": 13.0,
+      "combined_kml": null,
+      "urban_range_km": 588,
+      "road_range_km": 728,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": {
+    "standard": "proconve_l6",
+    "co2_g_km": 116,
+    "cycle": "inmetro"
+  },
+  "sources": {
+    "CONAMA": "Resolução nº 415/2009 (PROCONVE L6)",
+    "Folheto Oficial Honda Civic 2020": "https://www.honda.com.br/automoveis/sites/hab/files/2019-10/%5BHONDA%5DCAMPANHA%20CIVIC%202020_FOLHETO%20COMPLETO_440x310mm_R21-WhatsApp.pdf",
+    "INMETRO (PBEV 2020)": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2020/@@download/file",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=12497"
+  }
+}

@@ -1,7 +1,27 @@
 {
 	"manufacturers": [
 		{
-			"id": "volkswagen",
+			"id": "honda",
+			"name": "Honda",
+			"platform_families": [
+				{
+					"id": "honda_cca",
+					"name": "CCA"
+				}
+			]
+		},
+    {
+      "id": "renault",
+      "name": "Renault",
+      "platform_families": [
+        {
+          "id": "renault_m0",
+          "name": "Dacia M0"
+        }
+      ]
+    },
+		{
+      "id": "volkswagen",
 			"name": "Volkswagen",
 			"platform_families": [
 				{
@@ -15,16 +35,6 @@
 				{
 					"id": "vw_pq24",
 					"name": "PQ24"
-				}
-			]
-		},
-		{
-			"id": "renault",
-			"name": "Renault",
-			"platform_families": [
-				{
-					"id": "renault_m0",
-					"name": "Dacia M0"
 				}
 			]
 		}
