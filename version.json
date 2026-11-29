@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "version_code": 2026112901,
+  "version_code": 2026112902,
   "date": "2026-11-29",
-  "download_url": "https://github.com/EuFellipeLima/motum-db/releases/download/v2026112901/motum_db.zip",
+  "download_url": "https://github.com/EuFellipeLima/motum-db/releases/download/v2026112902/motum_db.zip",
   "update_summary": {
-    "new_vehicles_count": 0,
-    "new_engines_count": 0,
-    "new_platforms_count": 0,
-    "bug_fixes": true,
+    "new_vehicles_count": 1,
+    "new_engines_count": 1,
+    "new_platforms_count": 1,
+    "bug_fixes": false,
     "highlights": [
-      "Migrated database to Schema v2",
-      "Added factory mechanical options and INMETRO PBEV 2012 data",
-      "Enriched VW Gol G3, G4, and G5 technical specs"
+      "Renault Sandero Authentique 1.0 (2017)",
+      "Renault B4D HS 401 Engine",
+      "Dacia M0 Platform"
     ]
   }
 }
