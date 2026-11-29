@@ -1,6 +1,7 @@
 {
   "id": "vw_ea111_10_ccn",
   "family_id": "vw_ea111",
+  "engine_code": "CCN",
   "layout_geometry": "inline",
   "cylinders": 4,
   "rotors": null,
@@ -10,25 +11,32 @@
   "valves_per_cylinder": 2,
   "valvetrain": "sohc",
   "camshaft_drive": "timing_belt",
+  "tappets": "hydraulic",
   "compression_ratio": 13.1,
+  "block_material": null,
+  "head_material": null,
   "fuel_system": "multipoint_injection",
   "aspiration": "naturally_aspirated",
-  "tappets": "hydraulic",
-  "tunes": [
+  "output": [
     {
-      "fuel_type": "flex",
-      "power_kw_ethanol": 55.90,
-      "power_rpm_ethanol": 5250,
-      "torque_nm_ethanol": 103.95,
-      "torque_rpm_ethanol": 3850,
-      "power_kw_gasoline": 52.96,
-      "power_rpm_gasoline": 5250,
-      "torque_nm_gasoline": 95.12,
-      "torque_rpm_gasoline": 3850,
-      "power_kw_diesel": null,
-      "power_rpm_diesel": null,
-      "torque_nm_diesel": null,
-      "torque_rpm_diesel": null
+      "fuel": "ethanol",
+      "fuel_spec": null,
+      "power_kw": 55.90,
+      "power_rpm_start": 5250,
+      "power_rpm_end": null,
+      "torque_nm": 103.95,
+      "torque_rpm_start": 3850,
+      "torque_rpm_end": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "power_kw": 52.96,
+      "power_rpm_start": 5250,
+      "power_rpm_end": null,
+      "torque_nm": 95.12,
+      "torque_rpm_start": 3850,
+      "torque_rpm_end": null
     }
   ],
   "sources": {

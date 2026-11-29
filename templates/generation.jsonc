@@ -1,0 +1,67 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — VEHICLE GENERATION (Schema v2)
+  // Save as: vehicles/<brand_id>/<model_id>/<id>.json
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - Models with different commercial names (VW Gol vs. Voyage vs. Saveiro)
+  //     are SEPARATE models linked via `lineage.based_on_id`.
+  //   - Models sharing the same commercial name across multiple body styles
+  //     (Chevrolet Corsa B Hatch/Sedan/Wagon/Pickup) share ONE generation with
+  //     multiple values in `body_styles[]`; the app renders filter chips automatically.
+  // ===========================================================================
+
+  "id": "vw_gol_g5",                  // Unique snake_case ID: <brand>_<model>_<gen>
+  "brand_id": "volkswagen",           // Manufacturer ID matching vehicles.json
+  "model": "Gol",                     // Commercial model name
+  "sort_index": 5.0,                  // Chronological order (use decimals like 5.5 for mid-cycle facelifts)
+  "display_name": "G5",               // Generation label shown in UI (e.g., "G5", "Mk8", "B", "E46")
+
+  // [start_year, end_year] — use null for end_year if still in production: [2024, null]
+  "production_years": [2008, 2012],
+
+  // Platform or sub-platform ID from platforms/<brand_id>/<platform_id>.json
+  // Always point to the most specific sub-platform if one exists (e.g., "vw_mqb_a0" instead of "vw_mqb").
+  "platform_id": "vw_pq24",
+
+  // Closed vocabulary of 10 body styles available for this generation (NO door suffixes like _3d/_5d):
+  //   "hatchback"   = 3-door or 5-door hatchbacks (VW Gol, Golf, BYD Dolphin, Fiat 500e)
+  //   "sedan"       = 2-door or 4-door notchback sedans (VW Voyage, Corolla, Civic, Chevette)
+  //   "fastback"    = Liftbacks / 4-5d sportbacks with integrated rear glass hatch (Model S, Audi A5/A7 Sportback, Fiat Fastback)
+  //   "wagon"       = Station Wagon / Estate / Avant / Touring / Variant / SW (3d or 5d)
+  //   "coupe"       = 2-door or 4-door coupes (Porsche 911, Civic Si Coupe, Mercedes CLA)
+  //   "convertible" = Convertible / Cabriolet / Cabrio / Roadster / Spyder / Targa
+  //   "suv"         = SUVs and Crossovers (3d or 5d)
+  //   "pickup"      = Pickup trucks (Single, Extended, Crew Cab — 2d, 3d, or 4d)
+  //   "minivan"     = Minivans / MPVs (Chevrolet Spin, Zafira, Kia Carnival, Fiat Doblò passenger)
+  //   "van"         = Commercial or passenger vans & panel vans (VW Kombi, Fiorino, Kangoo, Sprinter)
+  "body_styles": ["hatchback"],
+
+  // Lineage relationships between generations (all fields nullable):
+  //   predecessor_id   = Direct previous generation of this same model (e.g., Gol G5 -> "vw_gol_g4").
+  //   successor_id     = Direct next generation of this same model (e.g., Gol G5 -> "vw_gol_g6").
+  //   sibling_group_id = Shared group slug for badge-engineered twins sold under different brands/names
+  //                      (e.g., Opel Corsa B & Chevrolet Corsa B both use "gm_corsa_b";
+  //                       Subaru BRZ & Toyota GR86 both use "toyobaru_zn8").
+  //                      Do NOT use merely because two distinct cars share a platform (Golf & Audi A3 are NOT siblings).
+  //   based_on_id      = Base generation ID when this model is a direct mechanical/body derivative of
+  //                      another model (e.g., VW Voyage G5 -> "vw_gol_g5"; VW Parati G4 -> "vw_gol_g4";
+  //                       Fiat Siena -> "fiat_palio_g1"). Leave null for standalone models.
+  "lineage": {
+    "predecessor_id": "vw_gol_g4",
+    "successor_id": "vw_gol_g6",
+    "sibling_group_id": null,
+    "based_on_id": null
+  },
+
+  // List of trim IDs belonging to this generation
+  "variants": [
+    "vw_gol_g5_10_5d_2012"
+  ],
+
+  // Official or verifiable reference links (always include full https:// URL)
+  "sources": {
+    "Source Name": "https://..."
+  }
+}

@@ -1,0 +1,261 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — ELECTRIC TRIM (BEV / FCEV) (Schema v2)
+  // Save as: vehicles/<brand_id>/<model_id>/trims/<id>.json
+  //
+  // FILENAME / ID CONVENTION:
+  //   <base_id>[_<body_if_multi>]_<trim>_<doors>d_<start_year>
+  //   Examples:
+  //     byd_dolphin_g1_plus_60kwh_5d_2025.json
+  //     bmw_i3_na0_50_xdrive_4d_2026.json
+  //     tesla_model_s_plaid_5d_2021.json
+  //
+  // YEAR-BLOCK RULE:
+  //   One file covers all consecutive model years (`start_year`..`end_year`) where
+  //   technical specs remained unchanged. If motor, battery pack, charging speed,
+  //   weight, or tires change in a later year, close `end_year` and create a new file.
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - Never guess missing data: always use `null` if the source doesn't state it.
+  //   - Units are strictly metric: mm, kg, L, kW, Nm, kWh, km/h, kWh/100km, m, inches.
+  //   - Conversions:
+  //       Metric hp (cv / PS) * 0.7355  = kW
+  //       Mechanical hp (SAE) * 0.7457  = kW
+  //       kgfm * 9.80665                = Nm
+  //       lb-ft * 1.35582               = Nm
+  // ===========================================================================
+
+  "id": "byd_dolphin_g1_plus_60kwh_5d_2025", // Unique snake_case ID (must match filename)
+  "base_id": "byd_dolphin_g1",               // Parent generation ID
+  "trim_name": "Plus 60.5 kWh",              // Clean trim label ONLY (no doors, year, or body style)
+  "start_year": 2025,                        // First model year of this exact spec block (Int)
+  "end_year": null,                          // Last model year (Int) or null if still in production
+  "market": "BR",                            // ISO 3166-1 alpha-2: "BR" | "EU" | "US" | "JP" | "CN" | "GLOBAL"
+
+  // Single body style from the 10 closed keys:
+  //   "hatchback" | "sedan" | "fastback" | "wagon" | "coupe" | "convertible" | "suv" | "pickup" | "minivan" | "van"
+  "body_style": "hatchback",
+
+  // Engineering door count (a rear tailgate opening into the cabin counts as a door):
+  //   Hatchback / Wagon / Fastback / SUV -> 3, 4 (asymmetric), or 5
+  //   Sedan / Coupe / Convertible        -> 2 or 4
+  //   Pickup                             -> 2, 3, or 4
+  "doors": 5,
+  "seats": 5,                                // Seating capacity (Int or null)
+
+  // Powertrain type:
+  //   "bev"  = Battery Electric Vehicle (100% battery-electric, no combustion engine)
+  //   "fcev" = Fuel Cell Electric Vehicle (hydrogen fuel cell -> electric motor)
+  "powertrain_type": "bev",
+  "engine_id": null,                         // MUST be null for BEV and FCEV
+  "system_output": null,                     // Always null for BEV/FCEV (use electric_drive.total_*)
+
+  "electric_drive": {
+    "total_power_kw": 150.0,                 // Combined electric peak power in kW (Double)
+    "total_torque_nm": 310.0,                // Combined electric peak torque in Nm (Double or null)
+    "motors": [
+      {
+        "motor_id": "byd_tz200xsq",          // FK to electric_motors/ ONLY if official motor code exists, else null
+        "code": "TZ200XSQ",                  // Official hardware code (e.g., "APP310", "TZ200XSQ", "6AM") or null
+
+        // Mounting position:
+        //   "front"    = Front axle drive unit
+        //   "rear"     = Rear axle drive unit
+        //   "in_wheel" = Hub / in-wheel motor
+        "position": "front",
+
+        // Electric motor topology (null if source doesn't specify):
+        //   "psm"        = Permanent Magnet Synchronous Motor (most common: BYD, VW MEB, Tesla rear)
+        //   "asm"        = Asynchronous / Induction Motor (copper/aluminum rotor, no magnets)
+        //   "eesm"       = Electrically Excited / Wound-Rotor Synchronous Motor (rare-earth-free: Renault 6AM, BMW SSM)
+        //   "axial_flux" = Axial-flux high-density motor
+        "type": "psm",
+        "count": 1,                          // Number of identical motors at this position (e.g., 2 on Model S Plaid rear)
+        "peak_power_kw": 150.0,              // Peak output in kW (Double)
+        "rated_power_kw": 65.0,              // Continuous / 30-min rated power in kW (Double or null)
+        "power_rpm_start": null,             // Peak power RPM or plateau start (Int or null)
+        "power_rpm_end": null,               // Plateau end RPM (Int or null)
+        "torque_nm": 310.0,                  // Peak torque in Nm (Double or null)
+        "torque_rpm_start": null,            // Peak torque RPM or plateau start (Int or null)
+        "torque_rpm_end": null               // Plateau end RPM (Int or null)
+      }
+    ]
+  },
+
+  "battery": {
+    // Battery chemistry (null if undisclosed):
+    //   "lfp"         = Lithium Iron Phosphate (e.g., BYD Blade)
+    //   "nmc"         = Lithium Nickel Manganese Cobalt
+    //   "nca"         = Lithium Nickel Cobalt Aluminum
+    //   "li_ion"      = Generic Lithium-ion (when exact chemistry subtype isn't disclosed)
+    //   "solid_state" = Solid-state battery
+    "chemistry": "lfp",
+    "voltage_v": 400,                        // Nominal architecture voltage in Volts (e.g., 400, 800) or null
+    "capacity_gross_kwh": null,              // Total gross battery capacity in kWh (Double or null)
+    "capacity_net_kwh": 60.5,                // Usable net battery capacity in kWh (Double or null)
+    "max_ac_kw": 11.0,                       // Max AC onboard charger power in kW (Double or null)
+    "max_dc_kw": 88.0,                       // Max DC fast-charging power in kW (Double or null)
+    "fast_charge_80_min": 30,                // DC fast-charge time to 80% in minutes (Int or null)
+    "electric_range_km": 330,                // Official driving range in km (Int or null)
+    "energy_consumption_kwh_100km": 14.2,    // Official energy consumption in kWh/100km (Double or null)
+
+    // Official EV range & consumption test cycle (null if unknown):
+    //   "inmetro" = Brazil PBEV
+    //   "wltp"    = Worldwide Harmonized Light Vehicles Test Procedure
+    //   "epa"     = US EPA cycle
+    //   "nedc"    = Legacy NEDC cycle
+    //   "cltc"    = China Light-Duty Vehicle Test Cycle
+    "range_standard": "inmetro"
+  },
+
+  "transmission": {
+    // Gearbox type:
+    //   "single_speed" = Fixed single-speed reduction gear (standard for almost all BEVs)
+    //   "automatic"    = Multi-speed EV transmission (e.g., 2-speed Porsche Taycan / Audi e-tron GT)
+    "type": "single_speed",
+
+    // Driven wheels / traction:
+    //   "fwd" = Front-wheel drive | "rwd" = Rear-wheel drive | "awd" = All-wheel drive
+    "traction": "fwd",
+    "gearbox_name": null,                    // Commercial or family name or null
+    "gearbox_code": null,                    // Engineering code or null
+    "gears": 1                               // Number of forward gears (usually 1; 2 for Taycan)
+  },
+
+  "engine_layout": null,                     // MUST be null for BEV (motor positions live in electric_drive.motors[])
+
+  "dimensions": {
+    "length_mm": 4290,                       // Overall length in mm (convert cm * 10)
+    "width_mm": 1770,                        // Overall width excluding mirrors in mm
+    "width_with_mirrors_mm": null,           // Overall width including mirrors in mm (Int or null)
+    "height_mm": 1570,                       // Overall height in mm
+    "wheelbase_mm": 2700,                    // Wheelbase in mm
+    "track_front_mm": 1530,                  // Front axle track width in mm (Int or null)
+    "track_rear_mm": 1530,                   // Rear axle track width in mm (Int or null)
+    "ground_clearance_mm": null,             // Minimum ground clearance in mm (Int or null)
+    "drag_coefficient_cd": null,             // Aerodynamic drag coefficient Cd / Cx (Double, e.g., 0.21, or null)
+
+    // Curb weight in kg (ready-to-drive):
+    //   ALWAYS prioritize weight WITHOUT driver (DIN / NBR / SAE) over EU/EC weight (+75 kg driver & luggage)
+    //   when both standards are published, to keep global comparisons consistent.
+    "weight_kg": 1658,
+    "dry_weight_kg": null,                   // Dry weight without fluids in kg (Int or null)
+    "payload_kg": 410,                       // Maximum payload capacity in kg (Int or null)
+    "towing_capacity_kg": null,              // Maximum braked towing weight in kg (Int or null)
+
+    // Primary cargo volume in Liters (Int or null):
+    //   - Standard cars: rear trunk capacity (VDA)
+    //   - "pickup": truck bed volume in Liters
+    //   - "van": cargo compartment volume in Liters
+    "boot_capacity_l": 345,
+    "boot_capacity_max_l": 1310,             // Expanded trunk volume with rear seats folded in Liters (Int or null)
+    "frunk_capacity_l": null,                // Front trunk (frunk) volume in Liters (Int or null)
+    "fuel_tank_l": null,                     // MUST be null for BEV (for FCEV, store H2 tank info separately if needed)
+    "adblue_tank_l": null                    // MUST be null for BEV and FCEV
+  },
+
+  // Off-road geometry angles in degrees (leave entire object `null` for regular street cars):
+  // Format: { "approach_angle_deg": 16.0, "breakover_angle_deg": 18.0, "departure_angle_deg": 23.0 }
+  "offroad": null,
+
+  "chassis": {
+    // Standard (base) equipment ALWAYS goes in the main fields below.
+    // Steering assist:
+    //   "none"              = Unassisted manual rack/box
+    //   "hydraulic"         = Hydraulic power steering
+    //   "electro_hydraulic" = Electro-hydraulic power steering
+    //   "electric"          = Electric power steering (EPS)
+    //   "steer_by_wire"     = Steer-by-wire with no mechanical column (e.g., Cybertruck, Lexus RZ)
+    "steering_assist": "electric",
+    "rear_wheel_steering": false,            // Active/passive 4-wheel steering standard? (true | false | null)
+    "turning_circle_m": 10.5,                // Curb-to-curb turning diameter in meters (Double or null)
+
+    // Suspension geometry (front & rear):
+    //   "susp_indep_macpherson"      = Independent MacPherson strut
+    //   "susp_indep_double_wishbone" = Independent double wishbone (SLA / Double A-arm)
+    //   "susp_indep_multilink"       = Independent multi-link
+    //   "susp_indep_trailing_arm"    = Independent trailing arm / semi-trailing arm
+    //   "susp_swing_axle"            = Swing axle (classic rear-engine cars)
+    //   "susp_torsion_beam"          = Semi-independent torsion beam / twist-beam axle
+    //   "susp_solid_axle"            = Live / solid rigid axle
+    //   "susp_de_dion"               = De Dion tube axle
+    //   "susp_pushrod"               = Inboard pushrod suspension
+    //   "susp_pullrod"               = Inboard pullrod suspension
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_indep_multilink",
+
+    // Elastic element / springs (optional — null if source doesn't state):
+    //   "spring_coil"            = Helical coil springs
+    //   "spring_leaf"            = Longitudinal semi-elliptic leaf springs
+    //   "spring_transverse_leaf" = Transverse leaf spring
+    //   "spring_torsion_bar"     = Torsion bar springs
+    //   "spring_air"             = Air suspension / pneumatic springs (e.g., Model S, Rivian)
+    //   "spring_hydropneumatic"  = Hydropneumatic suspension
+    //   "spring_rubber"          = Rubber cone springs
+    //   "spring_hydrolastic"     = Hydrolastic / Hydragas fluid suspension
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+
+    // Brake hardware (front & rear):
+    //   "brake_vent_disc"            = Ventilated steel disc
+    //   "brake_solid_disc"           = Solid (non-vented) steel disc
+    //   "brake_drilled_slotted_disc" = Cross-drilled / slotted performance disc
+    //   "brake_carbon_ceramic"       = Carbon-ceramic disc (CCB / CCM)
+    //   "brake_drum"                 = Drum brake (e.g., VW ID.3/ID.4 rear, Fiat 500e rear)
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,                 // Disc or drum diameter in mm (Int or null)
+    "brakes_rear": "brake_solid_disc",
+    "brakes_rear_mm": null,                  // Disc or drum diameter in mm (Int or null)
+    "abs": true,                             // Anti-lock Braking System standard? (true | false | null)
+
+    "tires_front": "205/50 R17",             // Standard tire size string or null
+    "tires_rear": "205/50 R17",              // Standard tire size string or null
+    "rim_width_front_in": null,              // Wheel rim width in inches (Double, e.g., 8.0, or null)
+    "rim_width_rear_in": null,               // Wheel rim width in inches (Double or null)
+
+    // Factory mechanical options available on this exact trim (leave entire object `null` if none/unknown).
+    // Do NOT duplicate the trim file just for optional steering, ABS, brakes, springs, or wheels.
+    // (If an option changes engine, gearbox, or traction, create a separate trim file instead.)
+    // Format:
+    //   "optional": {
+    //     "steering_assist": null,       // Same enum as `steering_assist` or null
+    //     "rear_wheel_steering": null,   // true if offered as factory option, else null
+    //     "springs_front": null,         // Same enum as `springs_front` (e.g., "spring_air") or null
+    //     "springs_rear": null,          // Same enum as `springs_rear` (e.g., "spring_air" for rear self-leveling) or null
+    //     "brakes_front": null,          // Same enum as `brakes_front` (e.g., "brake_carbon_ceramic") or null
+    //     "brakes_rear": null,           // Same enum as `brakes_rear` or null
+    //     "abs": null,                   // true if optional, else null
+    //     "tires": ["195/55 R15"]        // List of optional factory tire sizes (or null)
+    //   }
+    "optional": null
+  },
+
+  // Performance figures (always 1 object with `"fuel": null` for pure BEV/FCEV)
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 160,                  // Top speed in km/h (Int or null)
+      "acceleration_0_100_s": 7.0            // 0-100 km/h time in seconds (Double or null)
+    }
+  ],
+
+  "economy": [],                             // Always empty array [] for pure BEV (EV consumption lives in battery)
+
+  // Tailpipe emissions (for BEVs, co2_g_km is 0 when declared; standard may apply under Euro 7):
+  //   standard: "euro_7" | "proconve_l8" | "epa_tier_4" | "carb_lev_4" | "china_6b" | null
+  //   co2_g_km: Tailpipe CO2 in g/km (0 for BEV/FCEV)
+  //   cycle:    "inmetro" | "wltp" | "nedc" | "epa" | "cltc" | null
+  "emissions": {
+    "standard": null,
+    "co2_g_km": 0,
+    "cycle": "inmetro"
+  },
+
+  // Official or verifiable references:
+  //   - Online sources MUST include the full "https://" scheme (rendered as clickable link in app).
+  //   - Print / physical media citations are allowed as plain text (e.g., "Owner's Manual": "BYD Dolphin 2025, p. 204").
+  "sources": {
+    "Source Name": "https://..."
+  }
+}

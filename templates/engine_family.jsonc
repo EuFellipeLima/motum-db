@@ -1,0 +1,29 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — ENGINE FAMILY (Schema v2)
+  // Save as: engines/<brand_id>/<id>/<id>.json
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - Register the family ID in engines.json under its manufacturer.
+  // ===========================================================================
+
+  "id": "vw_ea111",                    // Unique snake_case family ID (must match folder & filename)
+  "brand_id": "volkswagen",           // Manufacturer ID matching engines.json
+  "name": "EA111",                    // Official engine family name shown in UI
+
+  // Optional i18n string key for the family history/summary (null if not created yet)
+  "description": "vw_ea111_desc",
+
+  // List of specific engine variant IDs inside this family folder
+  "variants": [
+    "vw_ea111_10_azp",
+    "vw_ea111_10_bnw",
+    "vw_ea111_10_ccn"
+  ],
+
+  // Official or verifiable reference links (always include full https:// URL)
+  "sources": {
+    "Source Name": "https://..."
+  }
+}

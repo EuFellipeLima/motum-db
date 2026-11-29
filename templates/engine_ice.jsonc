@@ -1,0 +1,130 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — INTERNAL COMBUSTION ENGINE (ICE) (Schema v2)
+  // Save as: engines/<brand_id>/<family_id>/<id>.json
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - Never guess missing data: always use `null` if the source doesn't state it.
+  //   - Units are strictly metric: cm³ (cc), mm, kW, Nm, RPM.
+  //   - Conversions:
+  //       Metric hp (cv / PS) * 0.7355  = kW
+  //       Mechanical hp (SAE) * 0.7457  = kW
+  //       kgfm * 9.80665                = Nm
+  //       lb-ft * 1.35582               = Nm
+  // ===========================================================================
+
+  "id": "vw_ea111_10_ccn",            // Unique snake_case ID: <brand>_<family>_<disp>_<code>
+  "family_id": "vw_ea111",            // Parent family ID matching engine_family.json
+  "engine_code": "CCN",               // Specific engineering code (e.g., "CCN", "B4D", "13B-REW") or null
+
+  // Cylinder / rotor layout geometry:
+  //   "inline" = Straight / Inline (I3, I4, I5, I6)
+  //   "v"      = V-engine (V6, V8, V10, V12)
+  //   "vr"     = Narrow-angle V with single cylinder head (VR5, VR6)
+  //   "w"      = W-engine (W8, W12, W16)
+  //   "boxer"  = Horizontally opposed / Flat / Boxer (Subaru, Porsche, classic VW Beetle)
+  //   "rotary" = Wankel rotary (Mazda RX-7, RX-8 -> set `cylinders` to null, fill `rotors`)
+  //   "single" = Single-cylinder
+  "layout_geometry": "inline",
+  "cylinders": 4,                     // Number of cylinders (Int) — MUST be null for "rotary"
+  "rotors": null,                     // Number of rotors (Int, Wankel only; e.g., 2 or 3) — null for piston engines
+
+  "displacement_cc": 999,             // Exact displacement in cm³ (Int)
+  "bore_mm": 67.1,                    // Cylinder bore diameter in mm (Double or null)
+  "stroke_mm": 70.6,                  // Piston stroke length in mm (Double or null)
+  "valves_per_cylinder": 2,           // Valves per cylinder (e.g., 2 for 8V I4, 4 for 16V I4, 5 for 20V I4) or null
+
+  // Valvetrain architecture (null for rotary / 2-stroke / unknown):
+  //   "ohv"         = Overhead Valve / Pushrod (cam-in-block — GM LS V8, Ford CHT, classic Beetle)
+  //   "sohc"        = Single Overhead Camshaft (1 cam per cylinder bank)
+  //   "dohc"        = Double Overhead Camshaft (2 cams per cylinder bank)
+  //   "sv"          = Side-Valve / Flathead (vintage engines)
+  //   "desmodromic" = Desmodromic positive-closure valves (no valve springs)
+  //   "camless"     = Camless / pneumatic or electronic actuators (e.g., Koenigsegg Freevalve)
+  "valvetrain": "sohc",
+
+  // Camshaft drive mechanism (null for camless / rotary / unknown):
+  //   "timing_belt"     = Dry rubber timing belt
+  //   "wet_timing_belt" = Oil-immersed timing belt (e.g., GM CSS Prime 1.0, Ford EcoBoost, PSA PureTech 1.2)
+  //   "timing_chain"    = Metal timing chain
+  //   "gears"           = Direct gear-driven camshaft (e.g., classic air-cooled VW, heavy diesels)
+  //   "bevel_shaft"     = Tower shaft & bevel gears (classic performance engines)
+  "camshaft_drive": "timing_belt",
+
+  // Valve lifters / tappets (null for rotary / camless / unknown):
+  //   "mechanical"        = Solid / mechanical lifters (manual adjustment or shims)
+  //   "hydraulic"         = Self-adjusting hydraulic lifters
+  //   "roller_mechanical" = Mechanical roller lifters / followers
+  //   "roller_hydraulic"  = Hydraulic roller lifters / followers
+  "tappets": "hydraulic",
+
+  "compression_ratio": 13.1,          // Compression ratio X:1 -> store only X (e.g., 13.1) or null
+
+  // Engine block & cylinder head materials (null if unknown):
+  //   "cast_iron" = Gray cast iron
+  //   "aluminum"  = Aluminum alloy
+  //   "cgi"       = Compacted Graphite Iron (high-strength diesel/performance blocks)
+  //   "magnesium" = Magnesium alloy (e.g., BMW N52, classic air-cooled VW crankcase)
+  "block_material": "cast_iron",
+  "head_material": "aluminum",
+
+  // Fuel delivery system (null if unknown):
+  //   "carburetor"            = Carburetor (single or multi-barrel)
+  //   "singlepoint_injection" = Single-point / Throttle-body injection (SPI / TBI / EFI)
+  //   "multipoint_injection"  = Multi-point indirect port injection (MPFI / PFI)
+  //   "direct_injection"      = Direct in-cylinder injection (GDI / TSI / FSI)
+  //   "dual_injection"        = Combined direct + port injection (e.g., Toyota D-4S, VW EA888 Gen 3)
+  //   "common_rail"           = High-pressure Common Rail direct injection (modern diesel)
+  //   "unit_injector"         = Unit injector / Pumpe-Düse / mechanical pump (older diesel)
+  //   "mechanical_injection"  = Continuous mechanical fuel injection (e.g., Bosch K-Jetronic)
+  "fuel_system": "multipoint_injection",
+
+  // Aspiration / forced induction:
+  //   "naturally_aspirated" = Naturally aspirated (no forced induction)
+  //   "turbo"               = Single turbocharger
+  //   "twin_turbo"          = Twin-turbocharged (parallel or sequential)
+  //   "tri_turbo"           = Tri-turbocharged (e.g., BMW N57S M50d)
+  //   "quad_turbo"          = Quad-turbocharged (e.g., Bugatti Veyron/Chiron, BMW B57S)
+  //   "supercharged"        = Mechanically driven supercharger (Roots, Twin-Screw, Centrifugal)
+  //   "twincharged"         = Turbocharger + Supercharger combined (e.g., Volvo T6/T8, VW 1.4 TSI Twincharger)
+  //   "e_turbo"             = Electrically assisted turbocharger (e.g., Porsche 911 GTS T-Hybrid, AMG)
+  "aspiration": "naturally_aspirated",
+
+  // Output ratings per fuel (at least 1 entry).
+  // Use `power_rpm_end` / `torque_rpm_end` ONLY when the factory declares an RPM plateau
+  // (e.g., "500 Nm @ 1500-3000 rpm" -> start: 1500, end: 3000; single peak -> end: null).
+  "output": [
+    {
+      // Base fuel category: "gasoline" | "ethanol" | "diesel" | "cng" | "lpg" | "hydrogen"
+      "fuel": "ethanol",
+
+      // Optional reference/test fuel specification (leave null if source does not explicitly specify):
+      //   Gasoline: "e22" (BR Inmetro/Proconve legal ref), "e5", "e10", "ron95", "ron98", "aki87", "aki91", "aki93"
+      //   Ethanol:  "e100" (BR hydrous ethanol), "e85" (US/EU flex)
+      //   Diesel:   "b7" (BR Proconve L7/P8 ref), "b0", "s10", "s500"
+      "fuel_spec": null,
+      "power_kw": 55.90,              // Peak power in kW (Double)
+      "power_rpm_start": 5250,        // Peak power RPM or plateau start (Int or null)
+      "power_rpm_end": null,          // Plateau end RPM (Int or null)
+      "torque_nm": 103.95,            // Peak torque in Nm (Double)
+      "torque_rpm_start": 3850,       // Peak torque RPM or plateau start (Int or null)
+      "torque_rpm_end": null          // Plateau end RPM (Int or null)
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "power_kw": 52.96,
+      "power_rpm_start": 5250,
+      "power_rpm_end": null,
+      "torque_nm": 95.12,
+      "torque_rpm_start": 3850,
+      "torque_rpm_end": null
+    }
+  ],
+
+  // Official or verifiable reference links (always include full https:// URL)
+  "sources": {
+    "Source Name": "https://..."
+  }
+}

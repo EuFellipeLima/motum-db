@@ -1,0 +1,108 @@
+{
+  "id": "vw_gol_g5_10_5d_2012",
+  "base_id": "vw_gol_g5",
+  "trim_name": "1.0",
+  "start_year": 2012,
+  "end_year": 2012,
+  "market": "BR",
+  "body_style": "hatchback",
+  "doors": 5,
+  "seats": 5,
+  "powertrain_type": "ice",
+  "engine_id": "vw_ea111_10_ccn",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
+  "transmission": {
+    "type": "manual",
+    "traction": "fwd",
+    "gearbox_name": "MQ200",
+    "gearbox_code": "02T",
+    "gears": 5
+  },
+  "engine_layout": {
+    "alignment": "transverse",
+    "position": "front"
+  },
+  "dimensions": {
+    "length_mm": 3899,
+    "width_mm": 1656,
+    "width_with_mirrors_mm": null,
+    "height_mm": 1451,
+    "wheelbase_mm": 2465,
+    "track_front_mm": 1424,
+    "track_rear_mm": 1410,
+    "ground_clearance_mm": null,
+    "drag_coefficient_cd": 0.34,
+    "weight_kg": 934,
+    "dry_weight_kg": null,
+    "payload_kg": 440,
+    "towing_capacity_kg": null,
+    "boot_capacity_l": 285,
+    "boot_capacity_max_l": null,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 55,
+    "adblue_tank_l": null
+  },
+  "offroad": null,
+  "chassis": {
+    "steering_assist": "none",
+    "rear_wheel_steering": null,
+    "turning_circle_m": 10.4,
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,
+    "brakes_rear": "brake_drum",
+    "brakes_rear_mm": null,
+    "abs": false,
+    "tires_front": "175/70 R14",
+    "tires_rear": "175/70 R14",
+    "rim_width_front_in": null,
+    "rim_width_rear_in": null,
+    "optional": {
+      "steering_assist": "hydraulic",
+      "abs": true
+    }
+  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 169,
+      "acceleration_0_100_s": 12.9
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": "e100",
+      "standard": "inmetro",
+      "urban_kml": 7.4,
+      "road_kml": 9.5,
+      "combined_kml": null,
+      "urban_range_km": 407,
+      "road_range_km": 523,
+      "combined_range_km": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": "e22",
+      "standard": "inmetro",
+      "urban_kml": 10.8,
+      "road_kml": 14.1,
+      "combined_kml": null,
+      "urban_range_km": 594,
+      "road_range_km": 776,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": null,
+  "sources": {
+    "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-1-0-2012",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=8151",
+    "MercadoLivre (02T)": "https://www.mercadolivre.com.br/caixa-de-cambio-manual-volkswagen-gol-g5-10-8v-2008-a-2012/up/MLBU5505340091",
+    "INMETRO (PBEV 2012)": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2012/@@download/file"
+  }
+}

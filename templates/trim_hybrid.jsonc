@@ -1,0 +1,327 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — HYBRID TRIM (MHEV / HEV / PHEV / REEV) (Schema v2)
+  // Save as: vehicles/<brand_id>/<model_id>/trims/<id>.json
+  //
+  // FILENAME / ID CONVENTION:
+  //   <base_id>[_<body_if_multi>]_<trim>_<engine>[_<trans_if_multi>]_<doors>d_<start_year>
+  //   Examples:
+  //     renault_captur_2_phev_160_5d_2020.json
+  //     toyota_corolla_e210_altis_hybrid_18_ecvt_4d_2024.json
+  //     audi_q8_4m_45_tdi_mhev_5d_2023.json
+  //
+  // YEAR-BLOCK RULE:
+  //   One file covers all consecutive model years (`start_year`..`end_year`) where
+  //   technical specs remained unchanged. If powertrain, battery, weight, or tires
+  //   change in a later year, close `end_year` and create a new file.
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - Never guess missing data: always use `null` if the source doesn't state it.
+  //   - Units are strictly metric: mm, kg, L, kW, Nm, kWh, km/h, km/l (km/m³ for CNG, km/kg for H2), kWh/100km, m, inches.
+  //   - Conversions:
+  //       Metric hp (cv / PS) * 0.7355  = kW
+  //       Mechanical hp (SAE) * 0.7457  = kW
+  //       kgfm * 9.80665                = Nm
+  //       lb-ft * 1.35582               = Nm
+  // ===========================================================================
+
+  "id": "renault_captur_2_phev_160_5d_2020", // Unique snake_case ID (must match filename)
+  "base_id": "renault_captur_2",             // Parent generation ID
+  "trim_name": "E-Tech Plug-in Hybrid 160",  // Clean trim label ONLY (no doors, year, or body style)
+  "start_year": 2020,                        // First model year of this exact spec block (Int)
+  "end_year": 2023,                          // Last model year (Int) or null if still in production
+  "market": "EU",                            // ISO 3166-1 alpha-2: "BR" | "EU" | "US" | "JP" | "CN" | "GLOBAL"
+
+  // Single body style from the 10 closed keys:
+  //   "hatchback" | "sedan" | "fastback" | "wagon" | "coupe" | "convertible" | "suv" | "pickup" | "minivan" | "van"
+  "body_style": "suv",
+
+  // Engineering door count (a rear tailgate opening into the cabin counts as a door):
+  //   Hatchback / Wagon / Fastback / SUV -> 3, 4 (asymmetric, e.g., Hyundai Veloster), or 5
+  //   Sedan / Coupe / Convertible        -> 2 or 4
+  //   Pickup                             -> 2, 3, or 4
+  "doors": 5,
+  "seats": 5,                                // Seating capacity (Int or null)
+
+  // Powertrain type:
+  //   "mhev" = Mild Hybrid (12V/48V assist only — cannot drive on electric power alone)
+  //   "hev"  = Full Hybrid (self-charging, drives short distances on EV, no wall plug)
+  //   "phev" = Plug-in Hybrid (wall-charged battery + combustion engine)
+  //   "reev" = Range-Extended EV (wheels driven 100% by electric motor; ICE acts strictly as generator)
+  "powertrain_type": "phev",
+
+  // Combustion engine ID from engines/
+  "engine_id": "renault_h4m_16_b6",
+
+  // Combined system peak output (REQUIRED for hybrids because ICE + EV power rarely sums linearly)
+  "system_output": {
+    "power_kw": 116.0,                // Combined system peak power in kW (Double)
+    "torque_nm": 300.0                // Combined system peak torque in Nm (Double or null)
+  },
+
+  "electric_drive": {
+    "total_power_kw": 74.0,           // Total combined electric motor power in kW (Double or null)
+    "total_torque_nm": null,          // Total combined electric motor torque in Nm (Double or null)
+    "motors": [
+      {
+        "motor_id": null,             // FK to electric_motors/ ONLY if official motor code exists, else null
+        "code": null,                 // Official hardware code (e.g., "1NM", "6AM") or null
+
+        // Mounting position:
+        //   "front"        = Front axle drive motor
+        //   "rear"         = Rear axle drive motor
+        //   "gearbox"      = Integrated inside transmission housing (P2/P3 hybrid)
+        //   "belt_starter" = Belt-driven starter-generator (BSG — typical 12V/48V MHEV)
+        //   "in_wheel"     = Hub / in-wheel motor
+        "position": "gearbox",
+
+        // Electric motor topology (null if source doesn't specify):
+        //   "psm"        = Permanent Magnet Synchronous Motor
+        //   "asm"        = Asynchronous / Induction Motor (no magnets)
+        //   "eesm"       = Electrically Excited / Wound-Rotor Synchronous Motor (rare-earth-free)
+        //   "axial_flux" = Axial-flux high-density motor
+        "type": "psm",
+        "count": 1,                   // Number of identical motors at this position (Int)
+        "peak_power_kw": 49.0,        // Peak output in kW (Double or null)
+        "rated_power_kw": null,       // Continuous / 30-min rated power in kW (Double or null)
+        "power_rpm_start": null,      // Peak power RPM or plateau start (Int or null)
+        "power_rpm_end": null,        // Plateau end RPM (Int or null)
+        "torque_nm": null,            // Peak torque in Nm (Double or null)
+        "torque_rpm_start": null,     // Peak torque RPM or plateau start (Int or null)
+        "torque_rpm_end": null        // Plateau end RPM (Int or null)
+      },
+      {
+        "motor_id": null,
+        "code": null,
+        "position": "front",
+        "type": "psm",
+        "count": 1,
+        "peak_power_kw": 25.0,
+        "rated_power_kw": null,
+        "power_rpm_start": null,
+        "power_rpm_end": null,
+        "torque_nm": null,
+        "torque_rpm_start": null,
+        "torque_rpm_end": null
+      }
+    ]
+  },
+
+  "battery": {
+    // Battery chemistry (null if undisclosed):
+    //   "lfp"         = Lithium Iron Phosphate (e.g., BYD Blade)
+    //   "nmc"         = Lithium Nickel Manganese Cobalt
+    //   "nca"         = Lithium Nickel Cobalt Aluminum
+    //   "li_ion"      = Generic Lithium-ion (when exact chemistry subtype isn't disclosed)
+    //   "nimh"        = Nickel-Metal Hydride (common in older Toyota/Lexus HEVs)
+    //   "solid_state" = Solid-state battery
+    "chemistry": "li_ion",
+    "voltage_v": 400,                 // Nominal voltage architecture in Volts (e.g., 12, 48, 400, 800) or null
+    "capacity_gross_kwh": 10.5,       // Total gross capacity in kWh (Double or null)
+    "capacity_net_kwh": null,         // Usable net capacity in kWh (Double or null)
+    "max_ac_kw": 3.7,                 // Max AC onboard charger power in kW (null for MHEV/HEV)
+    "max_dc_kw": null,                // Max DC fast-charging power in kW (null if no DC port)
+    "fast_charge_80_min": null,       // DC fast-charge time to 80% in minutes (Int or null)
+    "electric_range_km": 54,          // Official pure-EV driving range in km (Int; null for MHEV/HEV)
+    "energy_consumption_kwh_100km": 13.2, // Pure-EV energy consumption in kWh/100km (Double or null)
+
+    // Official EV range test cycle: "inmetro" | "wltp" | "epa" | "nedc" | "cltc" | null
+    "range_standard": "wltp"
+  },
+
+  "transmission": {
+    // Gearbox type:
+    //   "manual"       = Conventional manual transmission
+    //   "automatic"    = Torque-converter automatic transmission
+    //   "automated"    = Single-clutch automated manual
+    //   "dct"          = Dual-clutch transmission (DSG, PDK, S-Tronic)
+    //   "cvt"          = Belt/chain continuously variable transmission
+    //   "ecvt"         = Planetary power-split hybrid transmission (Toyota, Ford, Honda)
+    //   "dht"          = Dedicated Hybrid Transmission (BYD DM-i, Chery, Renault E-Tech Multi-Mode)
+    //   "single_speed" = Fixed single-speed reduction gear (typical for REEVs)
+    "type": "dht",
+
+    // Driven wheels / traction:
+    //   "fwd" = Front-wheel drive | "rwd" = Rear-wheel drive
+    //   "awd" = All-wheel drive   | "4wd" = Part-time / selectable 4x4 with low range
+    "traction": "fwd",
+    "gearbox_name": "E-Tech Multi-Mode", // Commercial or family name or null
+    "gearbox_code": null,             // Engineering code or null
+    "gears": null                     // Number of forward gears (Int or null for eCVT/DHT/single-speed)
+  },
+
+  // Combustion engine mounting orientation & placement:
+  //   alignment: "transverse" | "longitudinal"
+  //   position:  "front" | "mid" | "rear"
+  "engine_layout": {
+    "alignment": "transverse",
+    "position": "front"
+  },
+
+  "dimensions": {
+    "length_mm": 4227,                // Overall length in mm (convert cm * 10)
+    "width_mm": 1797,                 // Overall width excluding mirrors in mm
+    "width_with_mirrors_mm": 2003,    // Overall width including mirrors in mm (Int or null)
+    "height_mm": 1576,                // Overall height in mm
+    "wheelbase_mm": 2639,             // Wheelbase in mm
+    "track_front_mm": 1560,           // Front axle track width in mm (Int or null)
+    "track_rear_mm": 1547,            // Rear axle track width in mm (Int or null)
+    "ground_clearance_mm": 134,       // Minimum ground clearance in mm (Int or null)
+    "drag_coefficient_cd": null,      // Aerodynamic drag coefficient Cd / Cx (Double or null)
+
+    // Curb weight in kg (ready-to-drive with fluids/fuel):
+    //   ALWAYS prioritize weight WITHOUT driver (DIN / NBR / SAE) over EU/EC weight (+75 kg driver & luggage)
+    //   when both standards are published, to keep global comparisons consistent.
+    "weight_kg": 1639,
+    "dry_weight_kg": 1539,            // Dry weight without fluids in kg (Int or null)
+    "payload_kg": null,               // Maximum payload capacity in kg (Int or null)
+    "towing_capacity_kg": 750,        // Maximum braked towing weight in kg (Int or null)
+
+    // Primary cargo volume in Liters (Int or null):
+    //   - Standard cars: rear trunk capacity (VDA)
+    //   - "pickup": truck bed volume in Liters
+    //   - "van": cargo compartment volume in Liters
+    "boot_capacity_l": 377,
+    "boot_capacity_max_l": 1118,      // Expanded trunk volume with rear seats folded in Liters (Int or null)
+    "frunk_capacity_l": null,         // Front trunk volume in Liters (Int or null)
+    "fuel_tank_l": 39,                // Fuel tank capacity in Liters (Int or null)
+    "adblue_tank_l": null             // AdBlue / DEF tank capacity in Liters (diesel hybrids only; else null)
+  },
+
+  // Off-road geometry angles in degrees (leave entire object `null` for regular street cars):
+  // Format: { "approach_angle_deg": 16.6, "breakover_angle_deg": 20.0, "departure_angle_deg": 22.2 }
+  "offroad": null,
+
+  "chassis": {
+    // Standard (base) equipment ALWAYS goes in the main fields below.
+    // Steering assist:
+    //   "none"              = Unassisted manual rack/box
+    //   "hydraulic"         = Hydraulic power steering
+    //   "electro_hydraulic" = Electro-hydraulic power steering
+    //   "electric"          = Electric power steering (EPS)
+    //   "steer_by_wire"     = Steer-by-wire with no mechanical column
+    "steering_assist": "electric",
+    "rear_wheel_steering": false,     // Active/passive 4-wheel steering standard? (true | false | null)
+    "turning_circle_m": 11.1,         // Curb-to-curb turning diameter in meters (Double or null)
+
+    // Suspension geometry (front & rear):
+    //   "susp_indep_macpherson"      = Independent MacPherson strut
+    //   "susp_indep_double_wishbone" = Independent double wishbone (SLA / Double A-arm)
+    //   "susp_indep_multilink"       = Independent multi-link
+    //   "susp_indep_trailing_arm"    = Independent trailing arm / semi-trailing arm
+    //   "susp_swing_axle"            = Swing axle (classic rear-engine cars)
+    //   "susp_torsion_beam"          = Semi-independent torsion beam / twist-beam axle
+    //   "susp_solid_axle"            = Live / solid rigid axle
+    //   "susp_de_dion"               = De Dion tube axle
+    //   "susp_pushrod"               = Inboard pushrod suspension
+    //   "susp_pullrod"               = Inboard pullrod suspension
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+
+    // Elastic element / springs (optional — null if source doesn't state):
+    //   "spring_coil"            = Helical coil springs
+    //   "spring_leaf"            = Longitudinal semi-elliptic leaf springs
+    //   "spring_transverse_leaf" = Transverse leaf spring
+    //   "spring_torsion_bar"     = Torsion bar springs
+    //   "spring_air"             = Air suspension / pneumatic springs
+    //   "spring_hydropneumatic"  = Hydropneumatic suspension
+    //   "spring_rubber"          = Rubber cone springs
+    //   "spring_hydrolastic"     = Hydrolastic / Hydragas fluid suspension
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+
+    // Brake hardware (front & rear):
+    //   "brake_vent_disc"            = Ventilated steel disc
+    //   "brake_solid_disc"           = Solid (non-vented) steel disc
+    //   "brake_drilled_slotted_disc" = Cross-drilled / slotted performance disc
+    //   "brake_carbon_ceramic"       = Carbon-ceramic disc (CCB / CCM)
+    //   "brake_drum"                 = Drum brake
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": 296,           // Disc or drum diameter in mm (Int or null)
+    "brakes_rear": "brake_solid_disc",
+    "brakes_rear_mm": 290,            // Disc or drum diameter in mm (Int or null)
+    "abs": true,                      // Anti-lock Braking System standard? (true | false | null)
+
+    "tires_front": "215/60 R17",      // Standard tire size string or null
+    "tires_rear": "215/60 R17",       // Standard tire size string or null
+    "rim_width_front_in": null,       // Wheel rim width in inches (Double, e.g., 7.0, or null)
+    "rim_width_rear_in": null,        // Wheel rim width in inches (Double or null)
+
+    // Factory mechanical options available on this exact trim (leave entire object `null` if none/unknown).
+    // Do NOT duplicate the trim file just for optional steering, ABS, brakes, springs, or wheels.
+    // (If an option changes engine, gearbox, or traction, create a separate trim file instead.)
+    // Format:
+    //   "optional": {
+    //     "steering_assist": null,       // Same enum as `steering_assist` or null
+    //     "rear_wheel_steering": null,   // true if offered as factory option, else null
+    //     "springs_front": null,         // Same enum as `springs_front` (e.g., "spring_air") or null
+    //     "springs_rear": null,          // Same enum as `springs_rear` (e.g., "spring_air" for rear self-leveling) or null
+    //     "brakes_front": null,          // Same enum as `brakes_front` (e.g., "brake_carbon_ceramic") or null
+    //     "brakes_rear": null,           // Same enum as `brakes_rear` or null
+    //     "abs": null,                   // true if optional, else null
+    //     "tires": ["195/55 R15"]        // List of optional factory tire sizes (or null)
+    //   }
+    "optional": null
+  },
+
+  // Performance figures (array supporting per-fuel numbers for flex-fuel hybrids like Corolla/Song Pro Flex).
+  //   - Standard single-fuel hybrids: 1 object with `"fuel": null`.
+  //   - Flex-fuel hybrids with separate ethanol/gasoline figures: 2 objects with `"fuel": "ethanol"` / `"gasoline"`.
+  "performance": [
+    {
+      "fuel": null,                   // "ethanol" | "gasoline" | "diesel" | null
+      "top_speed_kmh": 173,           // Top speed in km/h (Int or null)
+      "acceleration_0_100_s": 10.1    // 0-100 km/h time in seconds (Double or null)
+    }
+  ],
+
+  // Fuel economy & range per fuel (supports flex-fuel hybrids with multiple entries).
+  // UNIT EXCEPTION FOR GASEOUS FUELS:
+  //   - Liquid fuels ("gasoline", "ethanol", "diesel", "lpg"): `*_kml` stores km/L (convert L/100km via 100 / val).
+  //   - "cng" (GNV): `*_kml` stores km/m³.
+  //   - "hydrogen": `*_kml` stores km/kg.
+  "economy": [
+    {
+      // Base fuel category: "gasoline" | "ethanol" | "diesel" | "cng" | "lpg" | "hydrogen"
+      "fuel": "gasoline",
+
+      // Optional exact test fuel specification (null if not explicitly stated by source):
+      //   Gasoline: "e22" (BR Inmetro/Proconve legal ref), "e5", "e10", "ron95", "ron98", "aki87", "aki91", "aki93"
+      //   Ethanol:  "e100" (BR hydrous ethanol), "e85" (US/EU flex)
+      //   Diesel:   "b7" (BR Proconve L7/P8 ref), "b0", "s10", "s500"
+      "fuel_spec": null,
+
+      // Official test cycle standard: "inmetro" | "nbr7024" | "wltp" | "nedc" | "epa" | "cltc" | null
+      "standard": "wltp",
+      "urban_kml": null,              // City consumption in km/l (km/m³ for CNG; km/kg for H2)
+      "road_kml": null,               // Highway consumption in km/l (km/m³ for CNG; km/kg for H2)
+      "combined_kml": 76.9,           // Combined cycle consumption
+      "urban_range_km": null,         // City driving range in km (Int or null)
+      "road_range_km": null,          // Highway driving range in km (Int or null)
+      "combined_range_km": null       // Combined driving range in km (Int or null)
+    }
+  ],
+
+  // Tailpipe emissions (leave entire object `null` if source does not state emissions;
+  // NEVER guess Proconve/Euro phase solely from model year).
+  //   standard:
+  //     BR: "proconve_l1".."proconve_l8" | "proconve_p1".."proconve_p8"
+  //     EU: "euro_1".."euro_5" | "euro_6a" | "euro_6b" | "euro_6c" | "euro_6d_temp" | "euro_6d" | "euro_6e" | "euro_7"
+  //     US: "epa_tier_0".."epa_tier_4" | "carb_lev_1".."carb_lev_4"
+  //     CN: "china_1".."china_5" | "china_6a" | "china_6b"
+  //   co2_g_km: Tailpipe fossil CO2 in g/km (Int or null)
+  //   cycle:    "inmetro" | "wltp" | "nedc" | "epa" | "cltc" | null
+  "emissions": {
+    "standard": "euro_6d",
+    "co2_g_km": 30,
+    "cycle": "wltp"
+  },
+
+  // Official or verifiable references:
+  //   - Online sources MUST include the full "https://" scheme (rendered as clickable link in app).
+  //   - Print / physical media citations are allowed as plain text (e.g., "Owner's Manual": "BYD Dolphin 2025, p. 204").
+  "sources": {
+    "Source Name": "https://..."
+  }
+}

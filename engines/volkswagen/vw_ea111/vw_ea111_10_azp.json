@@ -1,6 +1,7 @@
 {
   "id": "vw_ea111_10_azp",
   "family_id": "vw_ea111",
+  "engine_code": "AZP",
   "layout_geometry": "inline",
   "cylinders": 4,
   "rotors": null,
@@ -10,25 +11,22 @@
   "valves_per_cylinder": 4,
   "valvetrain": "dohc",
   "camshaft_drive": "timing_belt",
+  "tappets": "hydraulic",
   "compression_ratio": 11.5,
+  "block_material": null,
+  "head_material": null,
   "fuel_system": "multipoint_injection",
   "aspiration": "naturally_aspirated",
-  "tappets": "hydraulic",
-  "tunes": [
+  "output": [
     {
-      "fuel_type": "gasoline",
-      "power_kw_ethanol": null,
-      "power_rpm_ethanol": null,
-      "torque_nm_ethanol": null,
-      "torque_rpm_ethanol": null,
-      "power_kw_gasoline": 55.90,
-      "power_rpm_gasoline": 6000,
-      "torque_nm_gasoline": 95.12,
-      "torque_rpm_gasoline": 4500,
-      "power_kw_diesel": null,
-      "power_rpm_diesel": null,
-      "torque_nm_diesel": null,
-      "torque_rpm_diesel": null
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "power_kw": 55.90,
+      "power_rpm_start": 6000,
+      "power_rpm_end": null,
+      "torque_nm": 95.12,
+      "torque_rpm_start": 4500,
+      "torque_rpm_end": null
     }
   ],
   "sources": {

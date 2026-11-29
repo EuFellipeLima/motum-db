@@ -1,0 +1,14 @@
+{
+  "id": "vw_ea111",
+  "brand_id": "volkswagen",
+  "name": "EA111",
+  "description": "vw_ea111_desc",
+  "variants": [
+    "vw_ea111_10_azp",
+    "vw_ea111_10_bnw",
+    "vw_ea111_10_ccn"
+  ],
+  "sources": {
+    "Bate-papo Automotivo": "https://www.batepapoautomotivo.com.br/post/motor-ea111-tudo-que-voc%C3%AA-precisa-saber"
+  }
+}

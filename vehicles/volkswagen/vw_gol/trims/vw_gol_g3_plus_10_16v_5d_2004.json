@@ -1,0 +1,93 @@
+{
+  "id": "vw_gol_g3_plus_10_16v_5d_2004",
+  "base_id": "vw_gol_g3",
+  "trim_name": "Plus 16V",
+  "start_year": 2004,
+  "end_year": 2004,
+  "market": "BR",
+  "body_style": "hatchback",
+  "doors": 5,
+  "seats": 5,
+  "powertrain_type": "ice",
+  "engine_id": "vw_ea111_10_azp",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
+  "transmission": {
+    "type": "manual",
+    "traction": "fwd",
+    "gearbox_name": null,
+    "gearbox_code": "013",
+    "gears": 5
+  },
+  "engine_layout": {
+    "alignment": "longitudinal",
+    "position": "front"
+  },
+  "dimensions": {
+    "length_mm": 3810,
+    "width_mm": 1650,
+    "width_with_mirrors_mm": null,
+    "height_mm": 1415,
+    "wheelbase_mm": 2468,
+    "track_front_mm": 1390,
+    "track_rear_mm": 1380,
+    "ground_clearance_mm": null,
+    "drag_coefficient_cd": null,
+    "weight_kg": 955,
+    "dry_weight_kg": null,
+    "payload_kg": null,
+    "towing_capacity_kg": null,
+    "boot_capacity_l": 285,
+    "boot_capacity_max_l": null,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 50,
+    "adblue_tank_l": null
+  },
+  "offroad": null,
+  "chassis": {
+    "steering_assist": "hydraulic",
+    "rear_wheel_steering": null,
+    "turning_circle_m": 9.7,
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,
+    "brakes_rear": "brake_drum",
+    "brakes_rear_mm": null,
+    "abs": null,
+    "tires_front": "185/60 R14",
+    "tires_rear": "185/60 R14",
+    "rim_width_front_in": null,
+    "rim_width_rear_in": null,
+    "optional": null
+  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 168,
+      "acceleration_0_100_s": 13.7
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "standard": null,
+      "urban_kml": 13.4,
+      "road_kml": 17.4,
+      "combined_kml": null,
+      "urban_range_km": 670,
+      "road_range_km": 870,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": null,
+  "sources": {
+    "Ficha Completa": "https://www.fichacompleta.com.br/carros/volkswagen/gol-plus-1-0-16v-2004",
+    "Box 10 Auto Peças (013)": "https://box10autopecas.com.br/peca/caixa-cambio-vw-gol-g2-g3-1-0-16v-1998-2002-0133011033/6a9b088a09a3354dfd016172",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=13552"
+  }
+}
