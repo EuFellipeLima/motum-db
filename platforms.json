@@ -9,11 +9,15 @@
 					"name": "AB9"
 				},
 				{
+					"id": "vw_mqb",
+					"name": "MQB"
+				},
+				{
 					"id": "vw_pq24",
 					"name": "PQ24"
 				}
 			]
-		}
+		},
 		{
 			"id": "renault",
 			"name": "Renault",

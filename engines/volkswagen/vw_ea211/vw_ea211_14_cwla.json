@@ -1,0 +1,48 @@
+{
+  "id": "vw_ea211_14_cwla",
+  "family_id": "vw_ea211",
+  "engine_code": "CWLA",
+  "layout_geometry": "inline",
+  "cylinders": 4,
+  "rotors": null,
+  "displacement_cc": 1395,
+  "bore_mm": 74.5,
+  "stroke_mm": 80.0,
+  "valves_per_cylinder": 4,
+  "valvetrain": "dohc",
+  "camshaft_drive": "timing_belt",
+  "tappets": "hydraulic",
+  "compression_ratio": 10.5,
+  "block_material": "aluminum",
+  "head_material": "aluminum",
+  "fuel_system": "direct_injection",
+  "aspiration": "turbo",
+  "output": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": null,
+      "power_kw": 110.33,
+      "power_rpm_start": 4500,
+      "power_rpm_end": 5500,
+      "torque_nm": 250.0,
+      "torque_rpm_start": 1500,
+      "torque_rpm_end": 4000
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "power_kw": 110.33,
+      "power_rpm_start": 4500,
+      "power_rpm_end": 5500,
+      "torque_nm": 250.0,
+      "torque_rpm_start": 1500,
+      "torque_rpm_end": 4000
+    }
+  ],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Volkswagen_EA211_engine#1.4_TSI_inline-four_16v",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=16423",
+    "Autoentusiastas": "https://autoentusiastas.com.br/2016/10/audi-sedan-ambiente-1-4-tfsi-flex-tiptronic-semana-3/",
+    "Originauto Peças (CWLA)": "https://originauto.com.br/products/caixa-cambio-audi-a3-sedan-1-4-2019-aq250-6-marchas-tiptroni"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "audi_a3_8v",
+  "brand_id": "audi",
+  "model": "A3",
+  "sort_index": 3.0,
+  "display_name": "8V",
+  "production_years": [2012, 2021],
+  "platform_id": "vw_mqb",
+  "body_styles": ["hatchback", "sedan", "convertible"],
+  "lineage": {
+    "predecessor_id": "audi_a3_8p",
+    "successor_id": "audi_a3_8y",
+    "sibling_group_id": null,
+    "based_on_id": null
+  },
+  "variants": [
+    "audi_a3_8v_sedan_prestige_14_4d_2019"
+  ],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Audi_A3",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=16423"
+  }
+}

@@ -4,9 +4,10 @@
 			"id": "volkswagen",
 			"name": "Volkswagen",
 			"engine_families": [
-				"vw_ea111"
+				"vw_ea111",
+				"vw_ea211"
 			]
-		}
+		},
 		{
 			"id": "renault",
 			"name": "Renault",

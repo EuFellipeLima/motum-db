@@ -1,0 +1,12 @@
+{
+  "id": "vw_ea211",
+  "brand_id": "volkswagen",
+  "name": "EA211",
+  "description": null,
+  "variants": [
+    "vw_ea211_14_cwla"
+  ],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Volkswagen_EA211_engine#1.4_TSI_inline-four_16v"
+  }
+}

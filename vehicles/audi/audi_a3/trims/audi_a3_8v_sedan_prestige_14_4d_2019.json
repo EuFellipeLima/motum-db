@@ -1,0 +1,110 @@
+{
+  "id": "audi_a3_8v_sedan_prestige_14_4d_2019",
+  "base_id": "audi_a3_8v",
+  "trim_name": "Prestige 1.4 TFSI",
+  "start_year": 2019,
+  "end_year": 2021,
+  "market": "BR",
+  "body_style": "sedan",
+  "doors": 4,
+  "seats": 5,
+  "powertrain_type": "ice",
+  "engine_id": "vw_ea211_14_cwla",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
+  "transmission": {
+    "type": "automatic",
+    "traction": "fwd",
+    "gearbox_name": "AQ250",
+    "gearbox_code": "09G",
+    "gears": 6
+  },
+  "engine_layout": {
+    "alignment": "transverse",
+    "position": "front"
+  },
+  "dimensions": {
+    "length_mm": 4456,
+    "width_mm": 1796,
+    "width_with_mirrors_mm": null,
+    "height_mm": 1416,
+    "wheelbase_mm": 2637,
+    "track_front_mm": 1555,
+    "track_rear_mm": 1526,
+    "ground_clearance_mm": null,
+    "drag_coefficient_cd": 0.30,
+    "weight_kg": 1240,
+    "dry_weight_kg": null,
+    "payload_kg": 570,
+    "towing_capacity_kg": null,
+    "boot_capacity_l": 425,
+    "boot_capacity_max_l": null,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 50,
+    "adblue_tank_l": null
+  },
+  "offroad": null,
+  "chassis": {
+    "steering_assist": "electric",
+    "rear_wheel_steering": false,
+    "turning_circle_m": 10.9,
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": 288,
+    "brakes_rear": "brake_solid_disc",
+    "brakes_rear_mm": 272,
+    "abs": true,
+    "tires_front": "205/55 R16",
+    "tires_rear": "205/55 R16",
+    "rim_width_front_in": null,
+    "rim_width_rear_in": null,
+    "optional": null
+  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 215,
+      "acceleration_0_100_s": 8.8
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "ethanol",
+      "fuel_spec": "e100",
+      "standard": "inmetro",
+      "urban_kml": 7.8,
+      "road_kml": 9.9,
+      "combined_kml": null,
+      "urban_range_km": 390,
+      "road_range_km": 495,
+      "combined_range_km": null
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": "e22",
+      "standard": "inmetro",
+      "urban_kml": 11.7,
+      "road_kml": 14.2,
+      "combined_kml": null,
+      "urban_range_km": 585,
+      "road_range_km": 710,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": {
+    "standard": "proconve_l6",
+    "co2_g_km": 105,
+    "cycle": "inmetro"
+  },
+  "sources": {
+    "CONAMA": "Resolução nº 415/2009 (PROCONVE L6)",
+    "INMETRO (PBEV 2020)": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2020/@@download/file",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=16423",
+    "Autoentusiastas": "https://autoentusiastas.com.br/2016/10/audi-sedan-ambiente-1-4-tfsi-flex-tiptronic-semana-3/",
+    "Originauto Peças (AQ250 / 09G)": "https://originauto.com.br/products/caixa-cambio-audi-a3-sedan-1-4-2019-aq250-6-marchas-tiptroni"
+  }
+}

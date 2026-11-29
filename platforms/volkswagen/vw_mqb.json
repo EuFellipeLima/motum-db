@@ -1,0 +1,15 @@
+{
+  "id": "vw_mqb",
+  "brand_id": "volkswagen",
+  "name": "MQB",
+  "description": null,
+  "aliases": ["Modularer Querbaukasten"],
+  "parent_platform_id": null,
+  "sub_platforms": [],
+  "production_years": [2012, null],
+  "architecture": "unibody",
+  "drivetrain_layouts": ["fwd", "awd"],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/Volkswagen_Group_MQB_platform"
+  }
+}
