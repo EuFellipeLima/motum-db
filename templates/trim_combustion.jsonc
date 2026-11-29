@@ -1,0 +1,265 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — COMBUSTION / FLEX TRIM (ICE) (Schema v2)
+  // Save as: vehicles/<brand_id>/<model_id>/trims/<id>.json
+  //
+  // FILENAME / ID CONVENTION:
+  //   <base_id>[_<body_if_multi>]_<trim>_<engine>[_<trans_if_multi>]_<doors>d_<start_year>
+  //   Examples:
+  //     vw_gol_g4_plus_10_5d_2006.json
+  //     vw_gol_g4_city_10_3d_2006.json
+  //     chevy_corsa_b_sedan_gls_16_16v_4d_1999.json
+  //     honda_fit_g2_lx_14_at_5d_2012.json
+  //
+  // YEAR-BLOCK RULE:
+  //   One file covers all consecutive model years (`start_year`..`end_year`) where
+  //   technical specs remained unchanged. If engine, weight, tires, or gearbox change
+  //   in a later year, close `end_year` on the previous block and create a new file.
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - Never guess missing data: always use `null` if the source doesn't state it.
+  //   - Units are strictly metric: mm, kg, L, kW, Nm, km/h, km/l (km/m³ for CNG, km/kg for H2), m, inches.
+  // ===========================================================================
+
+  "id": "vw_gol_g5_10_5d_2012",       // Unique snake_case ID (must match filename)
+  "base_id": "vw_gol_g5",             // Parent generation ID
+  "trim_name": "1.0",                 // Clean trim label ONLY (do NOT bake doors, year, or body style here)
+  "start_year": 2012,                 // First model year of this exact spec block (Int)
+  "end_year": 2012,                   // Last model year (Int) or null if still in production
+  "market": "BR",                     // ISO 3166-1 alpha-2: "BR" | "EU" | "US" | "JP" | "CN" | "GLOBAL"
+
+  // Single body style from the 10 closed keys:
+  //   "hatchback" | "sedan" | "fastback" | "wagon" | "coupe" | "convertible" | "suv" | "pickup" | "minivan" | "van"
+  "body_style": "hatchback",
+
+  // Engineering door count (a rear tailgate opening into the cabin counts as a door):
+  //   Hatchback / Wagon / Fastback / SUV -> 3, 4 (asymmetric, e.g., Hyundai Veloster), or 5
+  //   Sedan / Coupe / Convertible        -> 2 or 4
+  //   Pickup                             -> 2, 3 (e.g., Fiat Strada 3d), or 4
+  "doors": 5,
+  "seats": 5,                         // Seating capacity (Int or null)
+
+  // Powertrain type:
+  //   "ice"  = Internal Combustion Engine (pure gasoline/ethanol/flex/diesel/cng/lpg)
+  //   (For MHEV/HEV/PHEV/REEV use trim_hybrid.jsonc; for BEV/FCEV use trim_electric.jsonc)
+  "powertrain_type": "ice",
+  "engine_id": "vw_ea111_10_ccn",     // Combustion engine ID from engines/
+  "system_output": null,              // Always null for pure ICE (hybrids only)
+  "electric_drive": null,             // Always null for pure ICE (hybrids & EVs only)
+  "battery": null,                    // Always null for pure ICE (hybrids & EVs only)
+
+  "transmission": {
+    // Gearbox type:
+    //   "manual"     = Conventional manual transmission
+    //   "automatic"  = Torque-converter automatic transmission
+    //   "automated"  = Single-clutch automated manual (I-Motion, Dualogic, Easy'R, Ferrari F1)
+    //   "dct"        = Dual-clutch transmission (DSG, PDK, S-Tronic, Powershift)
+    //   "cvt"        = Continuously variable transmission
+    //   "sequential" = Racing / motorsport sequential gearbox
+    "type": "manual",
+
+    // Driven wheels / traction:
+    //   "fwd" = Front-wheel drive
+    //   "rwd" = Rear-wheel drive
+    //   "awd" = All-wheel drive (permanent or on-demand)
+    //   "4wd" = Part-time / selectable 4x4 (typically with low-range transfer case)
+    "traction": "fwd",
+    "gearbox_name": "MQ200",          // Commercial or family name (e.g., "MQ200", "ZF 8HP") or null
+    "gearbox_code": "02T",            // Engineering code (e.g., "02T", "013", "JH3") or null
+    "gears": 5                        // Number of forward gears (Int or null)
+  },
+
+  // Combustion engine mounting orientation & placement:
+  //   alignment: "transverse" | "longitudinal"
+  //   position:  "front" | "mid" | "rear"
+  "engine_layout": {
+    "alignment": "transverse",
+    "position": "front"
+  },
+
+  "dimensions": {
+    "length_mm": 3899,                // Overall length in mm (convert cm * 10)
+    "width_mm": 1656,                 // Overall width excluding mirrors in mm
+    "width_with_mirrors_mm": null,    // Overall width including mirrors in mm (Int or null)
+    "height_mm": 1451,                // Overall height in mm
+    "wheelbase_mm": 2465,             // Wheelbase in mm
+    "track_front_mm": null,           // Front axle track width in mm (Int or null)
+    "track_rear_mm": null,            // Rear axle track width in mm (Int or null)
+    "ground_clearance_mm": null,      // Minimum ground clearance in mm (Int or null)
+    "drag_coefficient_cd": null,      // Aerodynamic drag coefficient Cd / Cx (Double, e.g., 0.34, or null)
+
+    // Curb weight in kg (ready-to-drive with fluids/fuel):
+    //   ALWAYS prioritize weight WITHOUT driver (DIN / NBR / SAE) over EU/EC weight (+75 kg driver & luggage)
+    //   when both standards are published, to keep global comparisons consistent.
+    "weight_kg": 934,
+    "dry_weight_kg": null,            // Dry weight without fluids in kg (Int or null)
+    "payload_kg": 440,                // Maximum payload capacity in kg (Int or null)
+    "towing_capacity_kg": null,       // Maximum braked towing weight in kg (Int or null)
+
+    // Primary cargo volume in Liters (Int or null):
+    //   - Standard cars: rear trunk capacity (VDA)
+    //   - "pickup": truck bed volume in Liters (e.g., Fiat Strada = 844 L)
+    //   - "van": cargo compartment volume in Liters
+    "boot_capacity_l": 285,
+    "boot_capacity_max_l": null,      // Expanded trunk volume with rear seats folded in Liters (Int or null)
+    "frunk_capacity_l": null,         // Front trunk volume in Liters (mid/rear-engine ICE or EVs; else null)
+    "fuel_tank_l": 55,                // Fuel tank capacity in Liters (Int or null)
+    "adblue_tank_l": null             // AdBlue / DEF tank capacity in Liters (diesel only; else null)
+  },
+
+  // Off-road geometry angles in degrees (leave entire object `null` for regular street cars):
+  // Format: { "approach_angle_deg": 16.6, "breakover_angle_deg": 20.0, "departure_angle_deg": 22.2 }
+  "offroad": null,
+
+  "chassis": {
+    // Standard (base) equipment ALWAYS goes in the main fields below.
+    // Steering assist:
+    //   "none"              = Unassisted manual rack/box
+    //   "hydraulic"         = Hydraulic power steering
+    //   "electro_hydraulic" = Electro-hydraulic power steering
+    //   "electric"          = Electric power steering (EPS)
+    //   "steer_by_wire"     = Steer-by-wire with no mechanical column (e.g., Cybertruck, Lexus RZ)
+    "steering_assist": "none",
+    "rear_wheel_steering": false,     // Active/passive 4-wheel steering standard? (true | false | null)
+    "turning_circle_m": 10.4,         // Curb-to-curb turning diameter in meters (Double or null)
+
+    // Suspension geometry (front & rear):
+    //   "susp_indep_macpherson"      = Independent MacPherson strut
+    //   "susp_indep_double_wishbone" = Independent double wishbone (SLA / Double A-arm)
+    //   "susp_indep_multilink"       = Independent multi-link
+    //   "susp_indep_trailing_arm"    = Independent trailing arm / semi-trailing arm
+    //   "susp_swing_axle"            = Swing axle (e.g., classic VW Beetle pre-1968, Renault Dauphine, Corvair)
+    //   "susp_torsion_beam"          = Semi-independent torsion beam / twist-beam axle
+    //   "susp_solid_axle"            = Live / solid rigid axle
+    //   "susp_de_dion"               = De Dion tube axle
+    //   "susp_pushrod"               = Inboard pushrod suspension
+    //   "susp_pullrod"               = Inboard pullrod suspension
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+
+    // Elastic element / springs (optional — null if source doesn't state):
+    //   "spring_coil"            = Helical coil springs
+    //   "spring_leaf"            = Longitudinal semi-elliptic leaf springs
+    //   "spring_transverse_leaf" = Transverse leaf spring (e.g., Corvette, Fiat Uno/147 rear, Volvo XC90)
+    //   "spring_torsion_bar"     = Torsion bar springs (e.g., classic VW Beetle, Peugeot 206 rear)
+    //   "spring_air"             = Air suspension / pneumatic springs
+    //   "spring_hydropneumatic"  = Hydropneumatic suspension (classic Citroën)
+    //   "spring_rubber"          = Rubber cone springs (classic Mini)
+    //   "spring_hydrolastic"     = Hydrolastic / Hydragas interconnected fluid suspension (Austin/Mini/MG)
+    "springs_front": null,
+    "springs_rear": null,
+
+    // Brake hardware (front & rear):
+    //   "brake_vent_disc"            = Ventilated steel disc
+    //   "brake_solid_disc"           = Solid (non-vented) steel disc
+    //   "brake_drilled_slotted_disc" = Cross-drilled / slotted performance disc
+    //   "brake_carbon_ceramic"       = Carbon-ceramic disc (CCB / CCM)
+    //   "brake_drum"                 = Drum brake
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,          // Disc or drum diameter in mm (Int or null)
+    "brakes_rear": "brake_drum",
+    "brakes_rear_mm": null,           // Disc or drum diameter in mm (Int or null)
+    "abs": false,                     // Anti-lock Braking System standard? (true | false | null)
+
+    "tires_front": "175/70 R14",      // Standard tire size string (e.g., "175/70 R14") or null
+    "tires_rear": "175/70 R14",       // Standard tire size string or null
+    "rim_width_front_in": null,       // Wheel rim width in inches (Double, e.g., 6.0, or null)
+    "rim_width_rear_in": null,        // Wheel rim width in inches (Double or null)
+
+    // Factory mechanical options available on this exact trim (leave entire object `null` if none/unknown).
+    // Do NOT duplicate the trim file just for optional steering, ABS, brakes, springs, or wheels.
+    // (If an option changes engine, gearbox, or traction, create a separate trim file instead.)
+    // Format:
+    //   "optional": {
+    //     "steering_assist": null,       // Same enum as `steering_assist` or null
+    //     "rear_wheel_steering": null,   // true if offered as factory option, else null
+    //     "springs_front": null,         // Same enum as `springs_front` (e.g., "spring_air") or null
+    //     "springs_rear": null,          // Same enum as `springs_rear` (e.g., "spring_air" for rear self-leveling) or null
+    //     "brakes_front": null,          // Same enum as `brakes_front` (e.g., "brake_carbon_ceramic") or null
+    //     "brakes_rear": null,           // Same enum as `brakes_rear` or null
+    //     "abs": null,                   // true if optional, else null
+    //     "tires": ["195/55 R15"]        // List of optional factory tire sizes (or null)
+    //   }
+    "optional": null
+  },
+
+  // Performance figures (array supporting per-fuel official numbers for flex-fuel cars).
+  //   - Single-fuel cars (or flex cars with only one declared figure): 1 object with `"fuel": null`.
+  //   - Flex-fuel cars with separate official ethanol & gasoline figures: 2 objects with `"fuel": "ethanol"` / `"gasoline"`.
+  "performance": [
+    {
+      "fuel": "ethanol",              // "ethanol" | "gasoline" | "diesel" | "cng" | "lpg" | null
+      "top_speed_kmh": 169,           // Top speed in km/h (Int or null)
+      "acceleration_0_100_s": 12.9    // 0-100 km/h time in seconds (Double or null)
+    },
+    {
+      "fuel": "gasoline",
+      "top_speed_kmh": 167,
+      "acceleration_0_100_s": 13.4
+    }
+  ],
+
+  // Fuel economy & range per fuel (one object per fuel tested).
+  // UNIT EXCEPTION FOR GASEOUS FUELS:
+  //   - Liquid fuels ("gasoline", "ethanol", "diesel", "lpg"): `*_kml` stores km/L (convert L/100km via 100 / val).
+  //   - "cng" (GNV): `*_kml` stores km/m³ (e.g., Fiat Siena Tetrafuel Inmetro values).
+  //   - "hydrogen": `*_kml` stores km/kg.
+  "economy": [
+    {
+      // Base fuel category: "gasoline" | "ethanol" | "diesel" | "cng" | "lpg" | "hydrogen"
+      "fuel": "ethanol",
+
+      // Optional exact test fuel specification (null if not explicitly stated by source):
+      //   Gasoline: "e22" (BR Inmetro/Proconve legal ref), "e5", "e10", "ron95", "ron98", "aki87", "aki91", "aki93"
+      //   Ethanol:  "e100" (BR hydrous ethanol), "e85" (US/EU flex)
+      //   Diesel:   "b7" (BR Proconve L7/P8 ref), "b0", "s10", "s500"
+      "fuel_spec": "e100",
+
+      // Official test cycle standard (null if unknown):
+      //   "inmetro" = Brazil PBEV (2010+ adjusted)
+      //   "nbr7024" = Brazil pre-2010 raw laboratory NBR 7024
+      //   "wltp"    = Worldwide Harmonized Light Vehicles Test Procedure
+      //   "nedc"    = New European Driving Cycle (legacy EU)
+      //   "epa"     = US EPA cycle
+      //   "cltc"    = China Light-Duty Vehicle Test Cycle
+      "standard": "inmetro",
+      "urban_kml": 7.4,               // City consumption in km/l (km/m³ for CNG; km/kg for H2)
+      "road_kml": 9.5,                // Highway consumption in km/l (km/m³ for CNG; km/kg for H2)
+      "combined_kml": null,           // Combined cycle consumption
+      "urban_range_km": 407,          // City driving range in km (Int or null)
+      "road_range_km": 523,           // Highway driving range in km (Int or null)
+      "combined_range_km": null       // Combined driving range in km (Int or null)
+    },
+    {
+      "fuel": "gasoline",
+      "fuel_spec": "e22",
+      "standard": "inmetro",
+      "urban_kml": 10.8,
+      "road_kml": 14.1,
+      "combined_kml": null,
+      "urban_range_km": 594,
+      "road_range_km": 776,
+      "combined_range_km": null
+    }
+  ],
+
+  // Tailpipe emissions (leave entire object `null` if source does not state emissions;
+  // NEVER guess Proconve/Euro phase solely from model year).
+  // Format: { "standard": "proconve_l8", "co2_g_km": 112, "cycle": "inmetro" }
+  //   standard:
+  //     BR: "proconve_l1".."proconve_l8" | "proconve_p1".."proconve_p8"
+  //     EU: "euro_1".."euro_5" | "euro_6a" | "euro_6b" | "euro_6c" | "euro_6d_temp" | "euro_6d" | "euro_6e" | "euro_7"
+  //     US: "epa_tier_0".."epa_tier_4" | "carb_lev_1".."carb_lev_4"
+  //     CN: "china_1".."china_5" | "china_6a" | "china_6b"
+  //   co2_g_km: Tailpipe fossil CO2 in g/km (Int or null)
+  //   cycle:    "inmetro" | "wltp" | "nedc" | "epa" | "cltc" | null
+  "emissions": null,
+
+  // Official or verifiable references:
+  //   - Online sources MUST include the full "https://" scheme (rendered as clickable link in app).
+  //   - Print / physical media citations are allowed as plain text (e.g., "Owner's Manual": "BYD Dolphin 2025, p. 204").
+  "sources": {
+    "Source Name": "https://..."
+  }
+}

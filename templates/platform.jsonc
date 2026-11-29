@@ -1,0 +1,54 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — PLATFORM / SUB-PLATFORM (Schema v2)
+  // Save as: platforms/<brand_id>/<id>.json
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - Never guess missing data: always use `null` if the source doesn't state it.
+  //   - Root platforms (e.g., "vw_mqb", "vw_pq24") are registered in platforms.json.
+  //   - Sub-platforms (e.g., "vw_mqb_a0") are listed inside their parent's
+  //     `sub_platforms` array and reference the root via `parent_platform_id`.
+  // ===========================================================================
+
+  "id": "vw_mqb_a0",                  // Unique snake_case ID (must match filename)
+  "brand_id": "volkswagen",           // Owner manufacturer / group ID
+  "name": "MQB A0",                   // Official display name (e.g., "PQ24", "MQB", "MQB A0")
+
+  // Optional i18n string key for the platform overview (null if not created yet)
+  // Format: "platform_<id>_desc"
+  "description": "platform_vw_mqb_a0_desc",
+
+  // Alternative or internal engineering codes (empty array [] if none; e.g., ["A04"] for PQ24)
+  "aliases": ["MQB-A0"],
+
+  // Sub-platform hierarchy:
+  //   - Root platform (e.g., "vw_mqb", "vw_ab9"): set `parent_platform_id` to null.
+  //   - Sub-platform (e.g., "vw_mqb_a0", "vw_mqb_evo"): point to the root platform ID ("vw_mqb").
+  "parent_platform_id": "vw_mqb",
+
+  // Child sub-platform IDs derived from this platform (empty array [] if none)
+  // Example on vw_mqb.json: ["vw_mqb_a0", "vw_mqb_a1", "vw_mqb_a2", "vw_mqb_evo"]
+  "sub_platforms": [],
+
+  // [start_year, end_year] — use null for end_year if still in active production
+  "production_years": [2017, null],
+
+  // Structural chassis architecture (null if unknown):
+  //   "unibody"          = Monocoque / integral body-chassis (standard passenger cars)
+  //   "body_on_frame"    = Ladder frame chassis (body-on-frame pickups & traditional 4x4 SUVs)
+  //   "skateboard"       = Dedicated EV flat-battery chassis (e.g., VW MEB, Hyundai E-GMP)
+  //   "spaceframe"       = Tubular or aluminum spaceframe (e.g., Audi ASF, Ferrari 360)
+  //   "monocoque_carbon" = Carbon-fiber monocoque tub (supercars)
+  //   "backbone"         = Central backbone / platform frame (e.g., classic VW Beetle, Lotus Elan, Tatra)
+  "architecture": "unibody",
+
+  // Drivetrain layouts supported by vehicles built on this platform (null if unknown):
+  //   Allowed values: "fwd" | "rwd" | "awd" | "4wd"
+  "drivetrain_layouts": ["fwd"],
+
+  // Official or verifiable reference links (always include full https:// URL)
+  "sources": {
+    "Source Name": "https://..."
+  }
+}

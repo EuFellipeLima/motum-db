@@ -1,0 +1,40 @@
+{
+  // ===========================================================================
+  // MOTUM-DB TEMPLATE — ELECTRIC MOTOR HARDWARE (CATALOG) (Schema v2)
+  // Save as: electric_motors/<brand_id>/<id>.json
+  //
+  // RULES:
+  //   - Remove all "//" comments before saving as a real .json file.
+  //   - ONLY create a catalog entry if the electric drive unit has an official
+  //     engineering code (e.g., VW "APP310", BYD "TZ200XSQ", Renault "6AM",
+  //     Stellantis "EMR3", Tesla "3D1"). Never create placeholder/unknown files.
+  //   - Vehicle-specific peak/rated power & torque calibration lives inside
+  //     each Trim's `electric_drive.motors[]` block, since the same physical
+  //     electric motor often outputs different power levels via software/battery.
+  // ===========================================================================
+
+  "id": "byd_tz200xsq",               // Unique snake_case ID: <brand>_<code>
+  "brand_id": "byd",                  // Manufacturer / group ID matching electric_motors.json
+  "code": "TZ200XSQ",                 // Official engineering code
+  "aliases": [],                      // Commercial or internal names (e.g., ["ePT-160kW"])
+
+  // Electric motor topology:
+  //   "psm"        = Permanent Magnet Synchronous Motor (most common: BYD, VW MEB, Tesla rear)
+  //   "asm"        = Asynchronous / Induction Motor (copper/aluminum rotor, no magnets — Audi e-tron, BMW front)
+  //   "eesm"       = Electrically Excited / Wound-Rotor Synchronous Motor (rare-earth-free — Renault 6AM, BMW SSM)
+  //   "axial_flux" = Axial-flux high-density motor (Ferrari SF90/296, McLaren Artura, Mercedes-AMG YASA)
+  "type": "psm",
+
+  "nominal_voltage_v": 400,           // Nominal architecture voltage in Volts (e.g., 400, 800) or null
+
+  // Cooling method: "liquid" | "oil" | "air" | null
+  "cooling": "liquid",
+  "max_rpm": null,                    // Hardware maximum speed in RPM (Int or null)
+  "weight_kg": null,                  // Drive unit mass in kg (Double or null)
+  "notes": null,                      // Short technical note in English (e.g., "Hairpin winding, rare-earth-free")
+
+  // Official or verifiable reference links (always include full https:// URL)
+  "sources": {
+    "Source Name": "https://..."
+  }
+}
