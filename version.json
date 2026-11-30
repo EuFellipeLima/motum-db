@@ -1,17 +1,19 @@
 {
   "schema_version": 2,
-  "version_code": 2026112902,
+  "version_code": 2026112903,
   "date": "2026-11-29",
-  "download_url": "https://github.com/EuFellipeLima/motum-db/releases/download/v2026112902/motum_db.zip",
+  "download_url": "https://github.com/EuFellipeLima/motum-db/releases/download/v2026112903/motum_db.zip",
   "update_summary": {
-    "new_vehicles_count": 1,
-    "new_engines_count": 1,
-    "new_platforms_count": 1,
+    "new_vehicles_count": 3,
+    "new_engines_count": 3,
+    "new_platforms_count": 3,
     "bug_fixes": false,
     "highlights": [
-      "Renault Sandero Authentique 1.0 (2017)",
-      "Renault B4D HS 401 Engine",
-      "Dacia M0 Platform"
+      "Audi A3 Sedan Prestige 1.4 TFSI (2019–2021)",
+      "Honda Civic EXL 2.0 (2020)",
+      "Chevrolet Corsa Wind 1.0 (2001)",
+      "VW MQB, Honda CCA & GM4200 Platforms",
+      "VW EA211 (CWLA), Honda R20Z1 & GM Family 1 (C10NE) Engines"
     ]
   }
 }
