@@ -1,0 +1,38 @@
+{
+  "id": "gm_family_1_10_c10ne",
+  "family_id": "gm_family_1",
+  "engine_code": "C10NE",
+  "layout_geometry": "inline",
+  "cylinders": 4,
+  "rotors": null,
+  "displacement_cc": 999,
+  "bore_mm": 71.1,
+  "stroke_mm": 62.9,
+  "valves_per_cylinder": 2,
+  "valvetrain": "sohc",
+  "camshaft_drive": "timing_belt",
+  "tappets": "hydraulic",
+  "compression_ratio": 9.4,
+  "block_material": "cast_iron",
+  "head_material": "aluminum",
+  "fuel_system": "multipoint_injection",
+  "aspiration": "naturally_aspirated",
+  "output": [
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "power_kw": 44.0,
+      "power_rpm_start": 6000,
+      "power_rpm_end": null,
+      "torque_nm": 81.0,
+      "torque_rpm_start": 3000,
+      "torque_rpm_end": null
+    }
+  ],
+  "sources": {
+    "Owner's Manual (09/2000)": "Chevrolet Corsa (Part No. SD000695), p. 8-11",
+    "Bate-papo Automotivo": "https://www.batepapoautomotivo.com.br/post/motor-gm-fam%C3%ADlia-1-evolu%C3%A7%C3%B5es-constantes-para-permanecer-em-produ%C3%A7%C3%A3o-at%C3%A9-hoje",
+    "Wikipedia": "https://en.wikipedia.org/wiki/GM_Family_1_engine",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=16675"
+  }
+}

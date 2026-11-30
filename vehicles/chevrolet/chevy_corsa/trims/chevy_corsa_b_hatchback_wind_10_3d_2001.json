@@ -1,0 +1,102 @@
+{
+  "id": "chevy_corsa_b_hatchback_wind_10_3d_2001",
+  "base_id": "chevy_corsa_b",
+  "trim_name": "Wind 1.0",
+  "start_year": 2001,
+  "end_year": 2001,
+  "market": "BR",
+  "body_style": "hatchback",
+  "doors": 3,
+  "seats": 5,
+  "powertrain_type": "ice",
+  "engine_id": "gm_family_1_10_c10ne",
+  "system_output": null,
+  "electric_drive": null,
+  "battery": null,
+  "transmission": {
+    "type": "manual",
+    "traction": "fwd",
+    "gearbox_name": null,
+    "gearbox_code": "F17 CR",
+    "gears": 5
+  },
+  "engine_layout": {
+    "alignment": "transverse",
+    "position": "front"
+  },
+  "dimensions": {
+    "length_mm": 3759,
+    "width_mm": 1608,
+    "width_with_mirrors_mm": 1768,
+    "height_mm": 1388,
+    "wheelbase_mm": 2443,
+    "track_front_mm": 1387,
+    "track_rear_mm": 1388,
+    "ground_clearance_mm": 110,
+    "drag_coefficient_cd": 0.35,
+    "weight_kg": 870,
+    "dry_weight_kg": null,
+    "payload_kg": 450,
+    "towing_capacity_kg": 650,
+    "boot_capacity_l": 260,
+    "boot_capacity_max_l": 650,
+    "frunk_capacity_l": null,
+    "fuel_tank_l": 46,
+    "adblue_tank_l": null
+  },
+  "offroad": null,
+  "chassis": {
+    "steering_assist": "none",
+    "rear_wheel_steering": false,
+    "turning_circle_m": 9.8,
+    "suspension_front": "susp_indep_macpherson",
+    "suspension_rear": "susp_torsion_beam",
+    "springs_front": "spring_coil",
+    "springs_rear": "spring_coil",
+    "brakes_front": "brake_vent_disc",
+    "brakes_front_mm": null,
+    "brakes_rear": "brake_drum",
+    "brakes_rear_mm": null,
+    "abs": false,
+    "tires_front": "165/70 R13",
+    "tires_rear": "165/70 R13",
+    "rim_width_front_in": 5.0,
+    "rim_width_rear_in": 5.0,
+    "optional": {
+      "steering_assist": "hydraulic",
+      "rear_wheel_steering": null,
+      "springs_front": null,
+      "springs_rear": null,
+      "brakes_front": null,
+      "brakes_rear": null,
+      "abs": null,
+      "tires": null
+    }
+  },
+  "performance": [
+    {
+      "fuel": null,
+      "top_speed_kmh": 151,
+      "acceleration_0_100_s": 16.4
+    }
+  ],
+  "economy": [
+    {
+      "fuel": "gasoline",
+      "fuel_spec": null,
+      "standard": null,
+      "urban_kml": 10.5,
+      "road_kml": 16.9,
+      "combined_kml": null,
+      "urban_range_km": 483,
+      "road_range_km": 777,
+      "combined_range_km": null
+    }
+  ],
+  "emissions": null,
+  "sources": {
+    "Owner's Manual (09/2000)": "Chevrolet Corsa (Part No. SD000695), pp. 8-4 to 8-17",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=16675",
+    "Bate-papo Automotivo": "https://www.batepapoautomotivo.com.br/post/motor-gm-fam%C3%ADlia-1-evolu%C3%A7%C3%B5es-constantes-para-permanecer-em-produ%C3%A7%C3%A3o-at%C3%A9-hoje"
+  }
+}

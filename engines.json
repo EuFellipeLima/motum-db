@@ -1,6 +1,13 @@
 {
 	"manufacturers": [
 		{
+			"id": "general_motors",
+			"name": "General Motors",
+			"engine_families": [
+				"gm_family_1"
+			]
+		},
+		{
 			"id": "honda",
 			"name": "Honda",
 			"engine_families": [

@@ -1,0 +1,13 @@
+{
+  "id": "gm_family_1",
+  "brand_id": "general_motors",
+  "name": "Family 1",
+  "description": null,
+  "variants": [
+    "gm_family_1_10_c10ne"
+  ],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/GM_Family_1_engine",
+    "Bate-papo Automotivo": "https://www.batepapoautomotivo.com.br/post/motor-gm-fam%C3%ADlia-1-evolu%C3%A7%C3%B5es-constantes-para-permanecer-em-produ%C3%A7%C3%A3o-at%C3%A9-hoje"
+  }
+}

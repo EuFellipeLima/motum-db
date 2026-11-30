@@ -1,5 +1,15 @@
 {
 	"manufacturers": [
+    {
+      "id": "general_motors",
+      "name": "General Motors",
+      "platform_families": [
+        {
+          "id": "gm_4200",
+          "name": "GM4200"
+        }
+      ]
+    },
 		{
 			"id": "honda",
 			"name": "Honda",

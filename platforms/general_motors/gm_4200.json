@@ -1,0 +1,16 @@
+{
+  "id": "gm_4200",
+  "brand_id": "general_motors",
+  "name": "GM4200",
+  "description": null,
+  "aliases": ["S-car"],
+  "parent_platform_id": null,
+  "sub_platforms": [],
+  "production_years": [1982, 2021],
+  "architecture": "unibody",
+  "drivetrain_layouts": ["fwd"],
+  "sources": {
+    "Wikipedia": "https://en.wikipedia.org/wiki/GM4200_platform",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=16675"
+  }
+}

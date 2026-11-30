@@ -1,0 +1,24 @@
+{
+  "id": "chevy_corsa_b",
+  "brand_id": "chevrolet",
+  "model": "Corsa",
+  "sort_index": 1.0,
+  "display_name": "B",
+  "production_years": [1994, 2003],
+  "platform_id": "gm_4200",
+  "body_styles": ["hatchback", "sedan", "wagon", "pickup"],
+  "lineage": {
+    "predecessor_id": null,
+    "successor_id": "chevy_corsa_c",
+    "sibling_group_id": "gm_corsa_b",
+    "based_on_id": null
+  },
+  "variants": [
+    "chevy_corsa_b_hatchback_wind_10_3d_2001"
+  ],
+  "sources": {
+    "Wikipedia (Chevrolet Corsa)": "https://pt.wikipedia.org/wiki/Chevrolet_Corsa",
+    "Wikipedia (Opel Corsa)": "https://en.wikipedia.org/wiki/Opel_Corsa",
+    "CarrosnaWeb": "https://www.carrosnaweb.com.br/fichadetalhe.asp?codigo=16675"
+  }
+}
