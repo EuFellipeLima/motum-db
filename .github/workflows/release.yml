@@ -1,0 +1,244 @@
+name: Draft Database Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (optional, defaults to next vYYYYMMDDNN)"
+        required: false
+        type: string
+      highlights:
+        description: "Highlights separated by ';' (e.g. Media manifest; Audi A3 photos)"
+        required: true
+        type: string
+      new_vehicles_count:
+        description: "New vehicles count"
+        required: false
+        default: "0"
+        type: string
+      new_engines_count:
+        description: "New engines count"
+        required: false
+        default: "0"
+        type: string
+      new_platforms_count:
+        description: "New platforms count"
+        required: false
+        default: "0"
+        type: string
+      bug_fixes:
+        description: "Includes bug fixes?"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Validate current repository JSON
+        run: python3 scripts/validate_db.py
+
+      - name: Resolve release tag and version_code
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TODAY=$(date -u +%Y%m%d)
+            LAST_NUM=$(git tag -l "v${TODAY}*" | sed -E "s/^v${TODAY}([0-9]{2})$/\1/" | sort -n | tail -n 1)
+            NEXT_NUM=$((10#${LAST_NUM:-0} + 1))
+            TAG=$(printf "v%s%02d" "$TODAY" "$NEXT_NUM")
+          fi
+
+          VERSION_CODE="${TAG#v}"
+          if ! [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]; then
+            echo "Tag '$TAG' must be 'v' followed by digits (e.g. v2026123101)." >&2
+            exit 1
+          fi
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch manifest.json from latest motum-media release
+        id: media
+        env:
+          GH_TOKEN: ${{ secrets.MOTUM_MEDIA_TOKEN || github.token }}
+        run: |
+          MEDIA_REPO="EuFellipeLima/motum-media"
+          MEDIA_TAG=$(gh release view --repo "$MEDIA_REPO" --json tagName --jq '.tagName')
+          MEDIA_SHA=$(gh api "repos/${MEDIA_REPO}/commits/${MEDIA_TAG}" --jq '.sha')
+          MEDIA_SHORT_SHA="${MEDIA_SHA::6}"
+
+          gh release download "$MEDIA_TAG" \
+            --repo "$MEDIA_REPO" \
+            --pattern "manifest.json" \
+            --output manifest.json
+
+          python3 -m json.tool manifest.json > /dev/null
+
+          echo "tag=$MEDIA_TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$MEDIA_SHA" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$MEDIA_SHORT_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Build motum_db.zip and SHA-256
+        id: archive
+        run: |
+          ITEMS=()
+          for path in \
+            vehicles.json \
+            engines.json \
+            platforms.json \
+            electric_motors.json \
+            vehicles \
+            engines \
+            platforms \
+            electric_motors; do
+            if [ -e "$path" ]; then
+              ITEMS+=("$path")
+            fi
+          done
+          ITEMS+=("manifest.json")
+
+          zip -r motum_db.zip "${ITEMS[@]}" -x "*.DS_Store" "*__MACOSX*" "*.gitkeep"
+          sha256sum motum_db.zip > SHA256SUMS.txt
+          ZIP_SHA256=$(awk '{print $1}' SHA256SUMS.txt)
+
+          echo "sha256=$ZIP_SHA256" >> "$GITHUB_OUTPUT"
+          unzip -l motum_db.zip
+          cat SHA256SUMS.txt
+
+      - name: Generate updated version.json and release notes
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          RELEASE_DATE: ${{ steps.meta.outputs.date }}
+          REPO: ${{ github.repository }}
+          INPUT_HIGHLIGHTS: ${{ inputs.highlights }}
+          INPUT_NEW_VEHICLES: ${{ inputs.new_vehicles_count }}
+          INPUT_NEW_ENGINES: ${{ inputs.new_engines_count }}
+          INPUT_NEW_PLATFORMS: ${{ inputs.new_platforms_count }}
+          INPUT_BUG_FIXES: ${{ inputs.bug_fixes }}
+          MEDIA_TAG: ${{ steps.media.outputs.tag }}
+          MEDIA_SHA: ${{ steps.media.outputs.sha }}
+          MEDIA_SHORT_SHA: ${{ steps.media.outputs.short_sha }}
+          ZIP_SHA256: ${{ steps.archive.outputs.sha256 }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          version_path = Path("version.json")
+          current = json.loads(version_path.read_text(encoding="utf-8"))
+
+          raw_highlights = os.environ["INPUT_HIGHLIGHTS"]
+          highlights = [
+              item.strip(" \t-•")
+              for line in raw_highlights.splitlines()
+              for item in line.split(";")
+              if item.strip(" \t-•")
+          ]
+          if not highlights:
+              raise SystemExit("At least one highlight is required.")
+
+          tag = os.environ["TAG"]
+          repo = os.environ["REPO"]
+
+          updated = {
+              "schema_version": current.get("schema_version", 2),
+              "version_code": int(os.environ["VERSION_CODE"]),
+              "date": os.environ["RELEASE_DATE"],
+              "download_url": f"https://github.com/{repo}/releases/download/{tag}/motum_db.zip",
+              "update_summary": {
+                  "new_vehicles_count": int(os.environ["INPUT_NEW_VEHICLES"] or 0),
+                  "new_engines_count": int(os.environ["INPUT_NEW_ENGINES"] or 0),
+                  "new_platforms_count": int(os.environ["INPUT_NEW_PLATFORMS"] or 0),
+                  "bug_fixes": os.environ["INPUT_BUG_FIXES"].lower() == "true",
+                  "highlights": highlights,
+              },
+          }
+
+          version_path.write_text(
+              json.dumps(updated, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+
+          highlights_md = "\n".join(f"- {h}" for h in highlights)
+          media_tag = os.environ["MEDIA_TAG"]
+          media_sha = os.environ["MEDIA_SHA"]
+          media_short = os.environ["MEDIA_SHORT_SHA"]
+          zip_sha = os.environ["ZIP_SHA256"]
+
+          notes = (
+              f"### Highlights\n"
+              f"{highlights_md}\n\n"
+              f"### Media Manifest\n"
+              f"- Bundled `manifest.json` from [motum-media {media_tag}]"
+              f"(https://github.com/EuFellipeLima/motum-media/releases/tag/{media_tag}) "
+              f"(commit [`{media_short}`]"
+              f"(https://github.com/EuFellipeLima/motum-media/commit/{media_sha}))\n\n"
+              f"### Checksum\n"
+              f"```text\n"
+              f"{zip_sha}  motum_db.zip\n"
+              f"```\n"
+          )
+          Path("RELEASE_NOTES.md").write_text(notes, encoding="utf-8")
+          PY
+          python3 scripts/validate_db.py
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          gh release create "$TAG" motum_db.zip SHA256SUMS.txt \
+            --draft \
+            --target "${GITHUB_SHA}" \
+            --title "$TAG" \
+            --notes-file RELEASE_NOTES.md
+
+      - name: Open PR to bump version.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          BRANCH="release/${TAG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add version.json
+          git commit -m "chore(release): bump version.json to ${TAG}"
+          git push --force-with-lease origin "$BRANCH"
+
+          PR_BODY=$(cat <<EOF
+          Updates \`version.json\` for release **${TAG}**.
+
+          > **Important:** publish the draft release **${TAG}** first, then merge this PR so the app never hits a 404 on \`motum_db.zip\`.
+          EOF
+          )
+
+          if ! gh pr edit "$BRANCH" --title "chore(release): bump version.json to ${TAG}" --body "$PR_BODY" 2>/dev/null; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(release): bump version.json to ${TAG}" \
+              --body "$PR_BODY"
+          fi
